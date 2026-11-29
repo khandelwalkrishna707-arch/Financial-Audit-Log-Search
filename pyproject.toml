@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audit-log-search"
+version = "0.1.0"
+description = "Offline CLI that indexes financial audit logs (CSV/JSON) in SQLite and searches them by transaction ID or date range."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Krishna Khandelwal" }]
+keywords = ["audit", "fineract", "mifos", "sqlite", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = []
+
+[project.optional-dependencies]
+web = ["Flask>=3.0,<4"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6", "Flask>=3.0,<4"]
+
+[project.scripts]
+audit-search = "audit_search.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+audit_search = ["storage/schema.sql", "web/templates/*.html", "web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["audit_search"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_lines = ["pragma: no cover", "if __name__ == .__main__.:"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
