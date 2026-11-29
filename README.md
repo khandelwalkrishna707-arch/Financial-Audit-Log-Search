@@ -42,6 +42,20 @@ TX-98721        2026-02-14T11:20:00Z  ACC-1042  DISBURSEMENT  25000.00  user-03
 
 You can also run it as `python -m audit_search …`.
 
+### Install a release without cloning
+
+Each [GitHub Release](https://github.com/khandelwalkrishna707-arch/Financial-Audit-Log-Search/releases)
+has a ready-to-install package attached:
+
+```bash
+pip install https://github.com/khandelwalkrishna707-arch/Financial-Audit-Log-Search/releases/download/v1.0.0/audit_log_search-1.0.0-py3-none-any.whl
+audit-search --help
+```
+
+Releases are published automatically. Pushing a version tag (for example
+`git tag v1.0.1 && git push origin v1.0.1`) runs the tests, builds the package
+and creates the Release, using the notes from [CHANGELOG.md](CHANGELOG.md).
+
 ## Commands
 
 | Command | What it does |

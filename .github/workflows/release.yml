@@ -1,0 +1,79 @@
+name: Release
+
+# Pushing a tag such as v1.0.0 tests the code, builds the package and publishes
+# a GitHub Release with the wheel and source archive attached.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the tag matches the package version
+        run: |
+          version=$(python -c "import re; print(re.search(r'__version__ = \"(.+)\"', open('src/audit_search/__init__.py').read()).group(1))")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package version $version" >&2
+            exit 1
+          fi
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip build
+          pip install -e . -r requirements-dev.txt
+
+      - name: Test
+        run: |
+          ruff check .
+          pytest --cov --cov-fail-under=85 -q
+          python scripts/benchmark.py --check
+
+      - name: Build wheel and source archive
+        run: python -m build
+
+      - name: Smoke-test the built wheel
+        run: |
+          python -m venv /tmp/smoke
+          /tmp/smoke/bin/pip install dist/*.whl
+          /tmp/smoke/bin/audit-search --db /tmp/smoke.db import --dir data/samples
+          /tmp/smoke/bin/audit-search --db /tmp/smoke.db find --id TX-98721 | grep TX-98721
+
+      - name: Write release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            $0 ~ "^## \\[" v "\\]" { on = 1; next }
+            on && /^## \[/ { exit }
+            on && /^\[.*\]: / { next }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          cat >> notes.md <<NOTES
+
+          ## Install
+
+          \`\`\`bash
+          pip install https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/audit_log_search-${version}-py3-none-any.whl
+          audit-search --help
+          \`\`\`
+
+          For the optional dashboard, also run \`pip install "Flask>=3,<4"\`. Requires Python 3.10+.
+          NOTES
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "Financial Audit Log Search $GITHUB_REF_NAME" \
+            --notes-file notes.md \
+            --verify-tag
