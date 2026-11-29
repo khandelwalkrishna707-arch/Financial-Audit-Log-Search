@@ -1,0 +1,3239 @@
+[
+ {
+  "transactionId": "TX-76684",
+  "date": 1782215640000,
+  "accountNo": "ACC-1004",
+  "transactionType": "DISBURSEMENT",
+  "amount": 6625.28,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-46144",
+  "date": "2026-06-24T02:15:39Z",
+  "accountNo": "ACC-1044",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 4752.25,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-91081",
+  "date": [
+   2026,
+   6,
+   26,
+   13,
+   47,
+   41
+  ],
+  "accountNo": "ACC-1006",
+  "transactionType": "REPAYMENT",
+  "amount": 2337.88,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-43900",
+  "date": [
+   2026,
+   6,
+   27,
+   11,
+   12,
+   47
+  ],
+  "accountNo": "ACC-1079",
+  "transactionType": {
+   "id": 4,
+   "code": "transactionType.repayment",
+   "value": "Repayment"
+  },
+  "amount": 4002.95,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-48257",
+  "date": "2026-06-28T18:31:04+01:00",
+  "accountNo": "ACC-1058",
+  "transactionType": "REPAYMENT",
+  "amount": 2464.37,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-32897",
+  "date": "2026-06-29T11:22:50-04:00",
+  "accountNo": "ACC-1069",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 1570.93,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-90504",
+  "date": 1782776868000,
+  "accountNo": "ACC-1027",
+  "transactionType": "WITHDRAWAL",
+  "amount": 1104.83,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-38106",
+  "date": "2026-06-30T10:39:14Z",
+  "accountNo": "ACC-1014",
+  "transactionType": "WITHDRAWAL",
+  "amount": 4222.58,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-81061",
+  "date": "2026-07-01T03:36:05+05:30",
+  "accountNo": "ACC-1079",
+  "transactionType": "REPAYMENT",
+  "amount": 4454.73,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-75329",
+  "date": 1782870713000,
+  "accountNo": "ACC-1013",
+  "transactionType": "WITHDRAWAL",
+  "amount": 755.5,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-94920",
+  "date": "2026-07-01T08:08:36Z",
+  "accountNo": "ACC-1065",
+  "transactionType": "DEPOSIT",
+  "amount": 4077.58,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-43691",
+  "date": "2026-07-02T08:30:30Z",
+  "accountNo": "ACC-1013",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 2509.69,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-75221",
+  "date": "2026-07-02T23:54:19+05:30",
+  "accountNo": "ACC-1068",
+  "transactionType": "FEE",
+  "amount": 49.38,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-28082",
+  "date": [
+   2026,
+   7,
+   2,
+   19,
+   59,
+   50
+  ],
+  "accountNo": "ACC-1073",
+  "transactionType": "TRANSFER",
+  "amount": 4670.62,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-80645",
+  "date": "2026-07-02T23:22:11Z",
+  "accountNo": "ACC-1007",
+  "transactionType": "DISBURSEMENT",
+  "amount": 3274.56,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-10261",
+  "date": "2026-07-03T08:40:25+01:00",
+  "accountNo": "ACC-1020",
+  "transactionType": "WITHDRAWAL",
+  "amount": 2367.96,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-13380",
+  "date": "2026-07-03T18:26:06+01:00",
+  "accountNo": "ACC-1052",
+  "transactionType": "WITHDRAWAL",
+  "amount": 4339.36,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-78216",
+  "date": "2026-07-03T20:52:09+01:00",
+  "accountNo": "ACC-1052",
+  "transactionType": "REPAYMENT",
+  "amount": 4306.25,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-86812",
+  "date": [
+   2026,
+   7,
+   3,
+   23,
+   13,
+   46
+  ],
+  "accountNo": "ACC-1009",
+  "transactionType": "REPAYMENT",
+  "amount": 4690.91,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-78773",
+  "date": [
+   2026,
+   7,
+   4,
+   7,
+   2,
+   13
+  ],
+  "accountNo": "ACC-1010",
+  "transactionType": "REPAYMENT",
+  "amount": 4380.88,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-76404",
+  "date": [
+   2026,
+   7,
+   4,
+   7,
+   5,
+   44
+  ],
+  "accountNo": "ACC-1057",
+  "transactionType": "DEPOSIT",
+  "amount": 2165.11,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-52960",
+  "date": "2026-07-04T07:49:03Z",
+  "accountNo": "ACC-1045",
+  "transactionType": "DEPOSIT",
+  "amount": 4854.35,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-83608",
+  "date": 1783186007000,
+  "accountNo": "ACC-1005",
+  "transactionType": "DEPOSIT",
+  "amount": 4723.06,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-75333",
+  "date": 1783216785000,
+  "accountNo": "ACC-1067",
+  "transactionType": "REPAYMENT",
+  "amount": 1997.53,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-97858",
+  "date": [
+   2026,
+   7,
+   5,
+   9,
+   47,
+   1
+  ],
+  "accountNo": "ACC-1044",
+  "transactionType": "REVERSAL",
+  "amount": -4591.59,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-19585",
+  "date": "2026-07-05T22:39:44Z",
+  "accountNo": "ACC-1070",
+  "transactionType": "DEPOSIT",
+  "amount": 4103.93,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-99807",
+  "date": 1783354510000,
+  "accountNo": "ACC-1047",
+  "transactionType": {
+   "id": 4,
+   "code": "transactionType.repayment",
+   "value": "Repayment"
+  },
+  "amount": 674.84,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-54095",
+  "date": "2026-07-07T01:21:49+05:30",
+  "accountNo": "ACC-1036",
+  "transactionType": "DISBURSEMENT",
+  "amount": 14415.75,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-65675",
+  "date": [
+   2026,
+   7,
+   7,
+   4,
+   34,
+   19
+  ],
+  "accountNo": "ACC-1036",
+  "transactionType": "DEPOSIT",
+  "amount": 453.88,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-37554",
+  "date": "2026-07-07T10:07:55Z",
+  "accountNo": "ACC-1079",
+  "transactionType": {
+   "id": 3,
+   "code": "transactionType.disbursement",
+   "value": "Disbursement"
+  },
+  "amount": 43042.8,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-36342",
+  "date": [
+   2026,
+   7,
+   7,
+   13,
+   17,
+   45
+  ],
+  "accountNo": "ACC-1050",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 1897.84,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-76665",
+  "date": "2026-07-08T02:21:39+01:00",
+  "accountNo": "ACC-1052",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 3234.55,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-48704",
+  "date": "2026-07-08T07:38:11+05:30",
+  "accountNo": "ACC-1070",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 2538.23,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-79107",
+  "date": 1783483254000,
+  "accountNo": "ACC-1010",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 4407.61,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-62978",
+  "date": 1783521979000,
+  "accountNo": "ACC-1030",
+  "transactionType": {
+   "id": 4,
+   "code": "transactionType.repayment",
+   "value": "Repayment"
+  },
+  "amount": 902.83,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-54890",
+  "date": "2026-07-08T20:49:55Z",
+  "accountNo": "ACC-1049",
+  "transactionType": "WITHDRAWAL",
+  "amount": 327.29,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-79747",
+  "date": 1783544513000,
+  "accountNo": "ACC-1018",
+  "transactionType": "REPAYMENT",
+  "amount": 2059.42,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-26926",
+  "date": 1783555760000,
+  "accountNo": "ACC-1013",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 4200.3,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-25263",
+  "date": [
+   2026,
+   7,
+   9,
+   14,
+   5,
+   14
+  ],
+  "accountNo": "ACC-1018",
+  "transactionType": "TRANSFER",
+  "amount": 4203.94,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-14891",
+  "date": "2026-07-09T18:54:57-04:00",
+  "accountNo": "ACC-1058",
+  "transactionType": {
+   "id": 5,
+   "code": "transactionType.transfer",
+   "value": "Transfer"
+  },
+  "amount": 2282.3,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-47696",
+  "date": 1783658624000,
+  "accountNo": "ACC-1070",
+  "transactionType": "DEPOSIT",
+  "amount": 3209.71,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-17641",
+  "date": "2026-07-10T06:13:22+01:00",
+  "accountNo": "ACC-1021",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 3463.51,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-32398",
+  "date": 1783777982000,
+  "accountNo": "ACC-1007",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 4134.91,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-26080",
+  "date": 1783799217000,
+  "accountNo": "ACC-1065",
+  "transactionType": "DEPOSIT",
+  "amount": 2735.57,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-23752",
+  "date": "2026-07-12T06:07:53Z",
+  "accountNo": "ACC-1039",
+  "transactionType": {
+   "id": 3,
+   "code": "transactionType.disbursement",
+   "value": "Disbursement"
+  },
+  "amount": 25757.41,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-97018",
+  "date": "2026-07-13T00:24:19+01:00",
+  "accountNo": "ACC-1008",
+  "transactionType": "WITHDRAWAL",
+  "amount": 1882.02,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-14916",
+  "date": 1783950075000,
+  "accountNo": "ACC-1017",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 1556.99,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-27382",
+  "date": "2026-07-14T05:45:55+05:30",
+  "accountNo": "ACC-1072",
+  "transactionType": "REPAYMENT",
+  "amount": 2735.71,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-90628",
+  "date": 1784138397000,
+  "accountNo": "ACC-1080",
+  "transactionType": "TRANSFER",
+  "amount": 2754.93,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-80931",
+  "date": "2026-07-16T01:21:30+01:00",
+  "accountNo": "ACC-1013",
+  "transactionType": "DEPOSIT",
+  "amount": 378.42,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-69365",
+  "date": [
+   2026,
+   7,
+   19,
+   5,
+   57,
+   46
+  ],
+  "accountNo": "ACC-1025",
+  "transactionType": "REVERSAL",
+  "amount": -794.91,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-15451",
+  "date": 1784496506000,
+  "accountNo": "ACC-1013",
+  "transactionType": "REPAYMENT",
+  "amount": 1700.69,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-60224",
+  "date": [
+   2026,
+   7,
+   22,
+   13,
+   18,
+   8
+  ],
+  "accountNo": "ACC-1029",
+  "transactionType": "DEPOSIT",
+  "amount": 2023.36,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-27198",
+  "date": "2026-07-23T06:45:41-04:00",
+  "accountNo": "ACC-1080",
+  "transactionType": "DEPOSIT",
+  "amount": 3704.43,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-55484",
+  "date": "2026-07-23T19:23:44Z",
+  "accountNo": "ACC-1045",
+  "transactionType": {
+   "id": 6,
+   "code": "transactionType.fee",
+   "value": "Fee"
+  },
+  "amount": 28.19,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-74360",
+  "date": [
+   2026,
+   7,
+   24,
+   1,
+   3,
+   25
+  ],
+  "accountNo": "ACC-1068",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 4131.5,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-31249",
+  "date": "2026-07-25T13:46:39+01:00",
+  "accountNo": "ACC-1025",
+  "transactionType": "FEE",
+  "amount": 15.28,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-26908",
+  "date": 1785006564000,
+  "accountNo": "ACC-1003",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 1914.28,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-83924",
+  "date": "2026-07-27T16:23:32Z",
+  "accountNo": "ACC-1033",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 468.37,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-71165",
+  "date": "2026-07-28T09:31:48+01:00",
+  "accountNo": "ACC-1051",
+  "transactionType": "DEPOSIT",
+  "amount": 1682.84,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-10672",
+  "date": [
+   2026,
+   7,
+   28,
+   9,
+   5,
+   38
+  ],
+  "accountNo": "ACC-1067",
+  "transactionType": "WITHDRAWAL",
+  "amount": 3382.46,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-57176",
+  "date": "2026-07-29T08:20:17-04:00",
+  "accountNo": "ACC-1074",
+  "transactionType": {
+   "id": 6,
+   "code": "transactionType.fee",
+   "value": "Fee"
+  },
+  "amount": 37.29,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-77012",
+  "date": "2026-07-30T20:27:48Z",
+  "accountNo": "ACC-1069",
+  "transactionType": "REPAYMENT",
+  "amount": 1521.37,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-50687",
+  "date": 1785495735000,
+  "accountNo": "ACC-1025",
+  "transactionType": "REPAYMENT",
+  "amount": 2033.04,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-97618",
+  "date": [
+   2026,
+   7,
+   31,
+   12,
+   54,
+   26
+  ],
+  "accountNo": "ACC-1007",
+  "transactionType": "TRANSFER",
+  "amount": 1476.87,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-86756",
+  "date": "2026-08-01T18:53:44Z",
+  "accountNo": "ACC-1044",
+  "transactionType": "DEPOSIT",
+  "amount": 4179.31,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-38458",
+  "date": "2026-08-01T23:17:11+01:00",
+  "accountNo": "ACC-1004",
+  "transactionType": "REPAYMENT",
+  "amount": 3712.85,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-12656",
+  "date": 1785782103000,
+  "accountNo": "ACC-1003",
+  "transactionType": "REPAYMENT",
+  "amount": 1667.43,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-82822",
+  "date": [
+   2026,
+   8,
+   3,
+   20,
+   34,
+   16
+  ],
+  "accountNo": "ACC-1057",
+  "transactionType": "DEPOSIT",
+  "amount": 488.71,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-55097",
+  "date": "2026-08-04T11:30:58Z",
+  "accountNo": "ACC-1058",
+  "transactionType": "REVERSAL",
+  "amount": -2943.89,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-86105",
+  "date": "2026-08-04T23:18:25+05:30",
+  "accountNo": "ACC-1079",
+  "transactionType": "DISBURSEMENT",
+  "amount": 13399.87,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-38092",
+  "date": "2026-08-04T23:58:32Z",
+  "accountNo": "ACC-1053",
+  "transactionType": "WITHDRAWAL",
+  "amount": 2976.63,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-97628",
+  "date": "2026-08-05T15:07:21-04:00",
+  "accountNo": "ACC-1045",
+  "transactionType": "DEPOSIT",
+  "amount": 1133.54,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-81802",
+  "date": 1785979891000,
+  "accountNo": "ACC-1033",
+  "transactionType": "REPAYMENT",
+  "amount": 62.47,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-24514",
+  "date": 1785987810000,
+  "accountNo": "ACC-1018",
+  "transactionType": {
+   "id": 4,
+   "code": "transactionType.repayment",
+   "value": "Repayment"
+  },
+  "amount": 3408.89,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-67468",
+  "date": [
+   2026,
+   8,
+   6,
+   4,
+   14,
+   52
+  ],
+  "accountNo": "ACC-1075",
+  "transactionType": "TRANSFER",
+  "amount": 4003.73,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-85272",
+  "date": "2026-08-07T04:49:26Z",
+  "accountNo": "ACC-1004",
+  "transactionType": "DEPOSIT",
+  "amount": 4851.15,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-64759",
+  "date": [
+   2026,
+   8,
+   7,
+   8,
+   39,
+   32
+  ],
+  "accountNo": "ACC-1015",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 1525.14,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-40005",
+  "date": "2026-08-07T09:24:09Z",
+  "accountNo": "ACC-1015",
+  "transactionType": "TRANSFER",
+  "amount": 4017.34,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-78767",
+  "date": 1786162981000,
+  "accountNo": "ACC-1014",
+  "transactionType": "DEPOSIT",
+  "amount": 4613.58,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-49517",
+  "date": 1786228498000,
+  "accountNo": "ACC-1014",
+  "transactionType": {
+   "id": 5,
+   "code": "transactionType.transfer",
+   "value": "Transfer"
+  },
+  "amount": 169.94,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-48584",
+  "date": "2026-08-08T23:31:58Z",
+  "accountNo": "ACC-1023",
+  "transactionType": {
+   "id": 3,
+   "code": "transactionType.disbursement",
+   "value": "Disbursement"
+  },
+  "amount": 29236.33,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-62684",
+  "date": 1786242746000,
+  "accountNo": "ACC-1044",
+  "transactionType": "WITHDRAWAL",
+  "amount": 2098.96,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-81660",
+  "date": [
+   2026,
+   8,
+   9,
+   6,
+   22,
+   18
+  ],
+  "accountNo": "ACC-1066",
+  "transactionType": "DISBURSEMENT",
+  "amount": 39665.78,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-32449",
+  "date": "2026-08-09T20:56:53Z",
+  "accountNo": "ACC-1067",
+  "transactionType": "DEPOSIT",
+  "amount": 139.51,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-35879",
+  "date": [
+   2026,
+   8,
+   10,
+   23,
+   17,
+   29
+  ],
+  "accountNo": "ACC-1074",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 2563.2,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-21752",
+  "date": "2026-08-11T12:12:36Z",
+  "accountNo": "ACC-1008",
+  "transactionType": "REPAYMENT",
+  "amount": 3997.78,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-22639",
+  "date": 1786474141000,
+  "accountNo": "ACC-1043",
+  "transactionType": "DISBURSEMENT",
+  "amount": 22634.37,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-39219",
+  "date": 1786490380000,
+  "accountNo": "ACC-1053",
+  "transactionType": "DEPOSIT",
+  "amount": 2272.41,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-91367",
+  "date": "2026-08-12T08:22:38+05:30",
+  "accountNo": "ACC-1051",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 115.62,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-26554",
+  "date": 1786521209000,
+  "accountNo": "ACC-1027",
+  "transactionType": "TRANSFER",
+  "amount": 601.8,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-63810",
+  "date": "2026-08-12T18:14:21+01:00",
+  "accountNo": "ACC-1015",
+  "transactionType": {
+   "id": 4,
+   "code": "transactionType.repayment",
+   "value": "Repayment"
+  },
+  "amount": 3205.49,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-66833",
+  "date": "2026-08-13T04:09:51+01:00",
+  "accountNo": "ACC-1041",
+  "transactionType": "DEPOSIT",
+  "amount": 1634.95,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-25295",
+  "date": 1786654540000,
+  "accountNo": "ACC-1018",
+  "transactionType": "TRANSFER",
+  "amount": 1026.55,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-52701",
+  "date": [
+   2026,
+   8,
+   14,
+   5,
+   45,
+   26
+  ],
+  "accountNo": "ACC-1051",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 3811.76,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-57069",
+  "date": "2026-08-14T09:52:43-04:00",
+  "accountNo": "ACC-1016",
+  "transactionType": "DEPOSIT",
+  "amount": 2161.0,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-96667",
+  "date": "2026-08-14T22:31:16Z",
+  "accountNo": "ACC-1060",
+  "transactionType": "REVERSAL",
+  "amount": -4069.53,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-75701",
+  "date": "2026-08-16T06:44:34-04:00",
+  "accountNo": "ACC-1037",
+  "transactionType": "REPAYMENT",
+  "amount": 124.56,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-91567",
+  "date": [
+   2026,
+   8,
+   16,
+   19,
+   10,
+   7
+  ],
+  "accountNo": "ACC-1010",
+  "transactionType": "DISBURSEMENT",
+  "amount": 40486.17,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-95956",
+  "date": [
+   2026,
+   8,
+   16,
+   21,
+   23,
+   2
+  ],
+  "accountNo": "ACC-1012",
+  "transactionType": "REPAYMENT",
+  "amount": 1769.7,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-40475",
+  "date": "2026-08-17T06:23:07Z",
+  "accountNo": "ACC-1077",
+  "transactionType": "WITHDRAWAL",
+  "amount": 4095.66,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-20887",
+  "date": 1787041778000,
+  "accountNo": "ACC-1057",
+  "transactionType": "REPAYMENT",
+  "amount": 3868.44,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-96739",
+  "date": "2026-08-18T12:00:22Z",
+  "accountNo": "ACC-1014",
+  "transactionType": "DISBURSEMENT",
+  "amount": 34967.04,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-24076",
+  "date": [
+   2026,
+   8,
+   18,
+   17,
+   45,
+   54
+  ],
+  "accountNo": "ACC-1001",
+  "transactionType": "TRANSFER",
+  "amount": 4536.24,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-79459",
+  "date": 1787169628000,
+  "accountNo": "ACC-1077",
+  "transactionType": "TRANSFER",
+  "amount": 4301.92,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-59116",
+  "date": [
+   2026,
+   8,
+   19,
+   22,
+   33,
+   11
+  ],
+  "accountNo": "ACC-1058",
+  "transactionType": {
+   "id": 5,
+   "code": "transactionType.transfer",
+   "value": "Transfer"
+  },
+  "amount": 4636.01,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-62064",
+  "date": "2026-08-20T05:32:36-04:00",
+  "accountNo": "ACC-1042",
+  "transactionType": {
+   "id": 5,
+   "code": "transactionType.transfer",
+   "value": "Transfer"
+  },
+  "amount": 4872.52,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-14406",
+  "date": [
+   2026,
+   8,
+   20,
+   16,
+   57,
+   35
+  ],
+  "accountNo": "ACC-1066",
+  "transactionType": "WITHDRAWAL",
+  "amount": 190.45,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-69143",
+  "date": 1787520640000,
+  "accountNo": "ACC-1068",
+  "transactionType": "WITHDRAWAL",
+  "amount": 3710.78,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-68903",
+  "date": 1787572417000,
+  "accountNo": "ACC-1040",
+  "transactionType": "DEPOSIT",
+  "amount": 716.81,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-81539",
+  "date": 1787579172000,
+  "accountNo": "ACC-1051",
+  "transactionType": "FEE",
+  "amount": 27.27,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-14339",
+  "date": 1787603315000,
+  "accountNo": "ACC-1065",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 4709.92,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-83554",
+  "date": [
+   2026,
+   8,
+   25,
+   13,
+   14,
+   6
+  ],
+  "accountNo": "ACC-1043",
+  "transactionType": "WITHDRAWAL",
+  "amount": 4518.48,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-43419",
+  "date": 1787766308000,
+  "accountNo": "ACC-1008",
+  "transactionType": "WITHDRAWAL",
+  "amount": 4653.76,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-25835",
+  "date": [
+   2026,
+   8,
+   26,
+   18,
+   45,
+   40
+  ],
+  "accountNo": "ACC-1060",
+  "transactionType": "WITHDRAWAL",
+  "amount": 3238.3,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-51504",
+  "date": [
+   2026,
+   8,
+   27,
+   13,
+   24,
+   31
+  ],
+  "accountNo": "ACC-1065",
+  "transactionType": "DEPOSIT",
+  "amount": 3327.51,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-20003",
+  "date": "2026-08-28T03:55:17+05:30",
+  "accountNo": "ACC-1070",
+  "transactionType": "REVERSAL",
+  "amount": -1966.09,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-67154",
+  "date": 1787912707000,
+  "accountNo": "ACC-1064",
+  "transactionType": "REPAYMENT",
+  "amount": 4979.22,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-81162",
+  "date": 1787913677000,
+  "accountNo": "ACC-1043",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 1456.92,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-56404",
+  "date": "2026-08-28T15:31:32Z",
+  "accountNo": "ACC-1007",
+  "transactionType": "WITHDRAWAL",
+  "amount": 4169.09,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-43925",
+  "date": 1787954646000,
+  "accountNo": "ACC-1051",
+  "transactionType": "DEPOSIT",
+  "amount": 882.36,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-44736",
+  "date": 1787971519000,
+  "accountNo": "ACC-1077",
+  "transactionType": "DEPOSIT",
+  "amount": 4643.93,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-99312",
+  "date": 1788074564000,
+  "accountNo": "ACC-1070",
+  "transactionType": "WITHDRAWAL",
+  "amount": 1935.04,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-72916",
+  "date": "2026-09-01T09:36:09+01:00",
+  "accountNo": "ACC-1007",
+  "transactionType": "TRANSFER",
+  "amount": 422.05,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-12175",
+  "date": "2026-09-01T20:23:37Z",
+  "accountNo": "ACC-1005",
+  "transactionType": "DEPOSIT",
+  "amount": 4892.5,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-44773",
+  "date": "2026-09-02T17:43:25Z",
+  "accountNo": "ACC-1046",
+  "transactionType": "REPAYMENT",
+  "amount": 3921.84,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-89594",
+  "date": "2026-09-03T17:15:59+05:30",
+  "accountNo": "ACC-1018",
+  "transactionType": {
+   "id": 4,
+   "code": "transactionType.repayment",
+   "value": "Repayment"
+  },
+  "amount": 1244.19,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-26583",
+  "date": 1788489083000,
+  "accountNo": "ACC-1009",
+  "transactionType": {
+   "id": 6,
+   "code": "transactionType.fee",
+   "value": "Fee"
+  },
+  "amount": 44.12,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-40831",
+  "date": "2026-09-04T00:43:12-04:00",
+  "accountNo": "ACC-1069",
+  "transactionType": "WITHDRAWAL",
+  "amount": 1810.45,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-81517",
+  "date": "2026-09-04T21:04:14Z",
+  "accountNo": "ACC-1067",
+  "transactionType": "REPAYMENT",
+  "amount": 846.31,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-94708",
+  "date": "2026-09-05T04:21:51Z",
+  "accountNo": "ACC-1003",
+  "transactionType": "DISBURSEMENT",
+  "amount": 38393.24,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-62268",
+  "date": [
+   2026,
+   9,
+   6,
+   23,
+   32,
+   5
+  ],
+  "accountNo": "ACC-1056",
+  "transactionType": "DEPOSIT",
+  "amount": 868.89,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-99495",
+  "date": [
+   2026,
+   9,
+   7,
+   13,
+   56,
+   53
+  ],
+  "accountNo": "ACC-1017",
+  "transactionType": "WITHDRAWAL",
+  "amount": 4014.97,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-56321",
+  "date": "2026-09-07T16:26:32Z",
+  "accountNo": "ACC-1077",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 3414.11,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-28972",
+  "date": [
+   2026,
+   9,
+   7,
+   23,
+   6,
+   35
+  ],
+  "accountNo": "ACC-1065",
+  "transactionType": "REPAYMENT",
+  "amount": 1694.18,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-76897",
+  "date": 1788879808000,
+  "accountNo": "ACC-1027",
+  "transactionType": "DEPOSIT",
+  "amount": 2119.14,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-61014",
+  "date": [
+   2026,
+   9,
+   8,
+   20,
+   34,
+   16
+  ],
+  "accountNo": "ACC-1044",
+  "transactionType": "WITHDRAWAL",
+  "amount": 673.7,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-17359",
+  "date": "2026-09-09T12:02:33Z",
+  "accountNo": "ACC-1045",
+  "transactionType": "WITHDRAWAL",
+  "amount": 4345.56,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-33543",
+  "date": 1789092073000,
+  "accountNo": "ACC-1071",
+  "transactionType": "DISBURSEMENT",
+  "amount": 10917.35,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-94630",
+  "date": "2026-09-10T22:30:06-04:00",
+  "accountNo": "ACC-1033",
+  "transactionType": {
+   "id": 3,
+   "code": "transactionType.disbursement",
+   "value": "Disbursement"
+  },
+  "amount": 7722.68,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-55235",
+  "date": 1789133609000,
+  "accountNo": "ACC-1012",
+  "transactionType": "DEPOSIT",
+  "amount": 3573.19,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-38336",
+  "date": [
+   2026,
+   9,
+   12,
+   2,
+   47,
+   38
+  ],
+  "accountNo": "ACC-1014",
+  "transactionType": "DEPOSIT",
+  "amount": 599.56,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-87084",
+  "date": 1789294357000,
+  "accountNo": "ACC-1051",
+  "transactionType": "REPAYMENT",
+  "amount": 3024.85,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-18427",
+  "date": "2026-09-13T17:11:18-04:00",
+  "accountNo": "ACC-1020",
+  "transactionType": "TRANSFER",
+  "amount": 3811.2,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-21723",
+  "date": "2026-09-14T19:31:32Z",
+  "accountNo": "ACC-1045",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 1351.45,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-30156",
+  "date": "2026-09-17T01:44:12Z",
+  "accountNo": "ACC-1065",
+  "transactionType": "DEPOSIT",
+  "amount": 525.15,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-18241",
+  "date": "2026-09-18T10:45:03+05:30",
+  "accountNo": "ACC-1017",
+  "transactionType": "WITHDRAWAL",
+  "amount": 147.2,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-83116",
+  "date": "2026-09-18T06:09:04Z",
+  "accountNo": "ACC-1075",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 4240.15,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-84454",
+  "date": [
+   2026,
+   9,
+   19,
+   9,
+   39,
+   47
+  ],
+  "accountNo": "ACC-1078",
+  "transactionType": "WITHDRAWAL",
+  "amount": 3940.74,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-90865",
+  "date": [
+   2026,
+   9,
+   20,
+   10,
+   14,
+   39
+  ],
+  "accountNo": "ACC-1030",
+  "transactionType": "REVERSAL",
+  "amount": -124.31,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-74485",
+  "date": [
+   2026,
+   9,
+   20,
+   16,
+   39,
+   9
+  ],
+  "accountNo": "ACC-1057",
+  "transactionType": "WITHDRAWAL",
+  "amount": 1861.32,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-29468",
+  "date": 1789971045000,
+  "accountNo": "ACC-1054",
+  "transactionType": "WITHDRAWAL",
+  "amount": 1299.56,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-65130",
+  "date": [
+   2026,
+   9,
+   21,
+   9,
+   18,
+   4
+  ],
+  "accountNo": "ACC-1070",
+  "transactionType": "REPAYMENT",
+  "amount": 2478.48,
+  "maker": "user-09"
+ },
+ {
+  "date": "2026-06-01T00:00:00Z",
+  "amount": 5
+ },
+ {
+  "transactionId": "TX-63520",
+  "date": 1790031449000,
+  "accountNo": "ACC-1055",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 1620.1,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-25851",
+  "date": 1790041173000,
+  "accountNo": "ACC-1008",
+  "transactionType": "WITHDRAWAL",
+  "amount": 737.92,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-66762",
+  "date": "2026-09-22T17:28:17Z",
+  "accountNo": "ACC-1076",
+  "transactionType": {
+   "id": 6,
+   "code": "transactionType.fee",
+   "value": "Fee"
+  },
+  "amount": 5.08,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-92969",
+  "date": "2026-09-23T01:45:40+01:00",
+  "accountNo": "ACC-1071",
+  "transactionType": "WITHDRAWAL",
+  "amount": 3780.42,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-23911",
+  "date": "2026-09-23T11:38:01+05:30",
+  "accountNo": "ACC-1043",
+  "transactionType": {
+   "id": 7,
+   "code": "transactionType.reversal",
+   "value": "Reversal"
+  },
+  "amount": -4192.93,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-61114",
+  "date": [
+   2026,
+   9,
+   23,
+   12,
+   4,
+   3
+  ],
+  "accountNo": "ACC-1021",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 4924.24,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-72393",
+  "date": [
+   2026,
+   9,
+   24,
+   0,
+   21,
+   56
+  ],
+  "accountNo": "ACC-1002",
+  "transactionType": "REVERSAL",
+  "amount": -2306.2,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-78580",
+  "date": 1790220261000,
+  "accountNo": "ACC-1021",
+  "transactionType": "TRANSFER",
+  "amount": 4745.74,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-75865",
+  "date": [
+   2026,
+   9,
+   25,
+   15,
+   26,
+   48
+  ],
+  "accountNo": "ACC-1045",
+  "transactionType": "TRANSFER",
+  "amount": 1108.65,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-42378",
+  "date": 1790360398000,
+  "accountNo": "ACC-1028",
+  "transactionType": "REVERSAL",
+  "amount": -576.75,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-19625",
+  "date": 1790376849000,
+  "accountNo": "ACC-1055",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 3429.06,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-94833",
+  "date": "2026-09-27T17:26:45+01:00",
+  "accountNo": "ACC-1013",
+  "transactionType": "WITHDRAWAL",
+  "amount": 3472.41,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-67244",
+  "date": [
+   2026,
+   9,
+   28,
+   8,
+   20,
+   54
+  ],
+  "accountNo": "ACC-1035",
+  "transactionType": "WITHDRAWAL",
+  "amount": 3980.02,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-85684",
+  "date": 1790662328000,
+  "accountNo": "ACC-1033",
+  "transactionType": "WITHDRAWAL",
+  "amount": 4220.76,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-13868",
+  "date": "2026-09-29T13:14:48Z",
+  "accountNo": "ACC-1018",
+  "transactionType": "FEE",
+  "amount": 21.85,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-96783",
+  "date": [
+   2026,
+   9,
+   30,
+   11,
+   15,
+   1
+  ],
+  "accountNo": "ACC-1063",
+  "transactionType": {
+   "id": 5,
+   "code": "transactionType.transfer",
+   "value": "Transfer"
+  },
+  "amount": 3330.74,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-69973",
+  "date": "2026-10-01T00:19:06+01:00",
+  "accountNo": "ACC-1049",
+  "transactionType": {
+   "id": 7,
+   "code": "transactionType.reversal",
+   "value": "Reversal"
+  },
+  "amount": -2888.97,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-70197",
+  "date": 1790828826000,
+  "accountNo": "ACC-1008",
+  "transactionType": "REPAYMENT",
+  "amount": 3541.15,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-51244",
+  "date": 1790854898000,
+  "accountNo": "ACC-1050",
+  "transactionType": "DEPOSIT",
+  "amount": 3594.56,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-55915",
+  "date": 1790986169000,
+  "accountNo": "ACC-1044",
+  "transactionType": "DEPOSIT",
+  "amount": 582.42,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-98949",
+  "date": [
+   2026,
+   10,
+   3,
+   23,
+   50,
+   12
+  ],
+  "accountNo": "ACC-1080",
+  "transactionType": "REPAYMENT",
+  "amount": 874.66,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-99892",
+  "date": [
+   2026,
+   10,
+   4,
+   9,
+   51,
+   9
+  ],
+  "accountNo": "ACC-1026",
+  "transactionType": {
+   "id": 4,
+   "code": "transactionType.repayment",
+   "value": "Repayment"
+  },
+  "amount": 155.22,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-29357",
+  "date": 1791113906000,
+  "accountNo": "ACC-1047",
+  "transactionType": "WITHDRAWAL",
+  "amount": 381.79,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-56130",
+  "date": 1791155367000,
+  "accountNo": "ACC-1002",
+  "transactionType": "WITHDRAWAL",
+  "amount": 240.01,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-86423",
+  "date": "2026-10-07T17:19:17-04:00",
+  "accountNo": "ACC-1050",
+  "transactionType": "REVERSAL",
+  "amount": -4373.19,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-57650",
+  "date": [
+   2026,
+   10,
+   8,
+   1,
+   13,
+   44
+  ],
+  "accountNo": "ACC-1055",
+  "transactionType": "DISBURSEMENT",
+  "amount": 43649.46,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-24377",
+  "date": 1791529220000,
+  "accountNo": "ACC-1007",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 1145.51,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-51187",
+  "date": "2026-10-09T21:47:35Z",
+  "accountNo": "ACC-1066",
+  "transactionType": "TRANSFER",
+  "amount": 4316.04,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-42484",
+  "date": "2026-10-10T17:29:52Z",
+  "accountNo": "ACC-1016",
+  "transactionType": "DISBURSEMENT",
+  "amount": 35161.5,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-48392",
+  "date": "2026-10-11T14:58:03-04:00",
+  "accountNo": "ACC-1059",
+  "transactionType": "TRANSFER",
+  "amount": 4907.98,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-66915",
+  "date": 1791885947000,
+  "accountNo": "ACC-1080",
+  "transactionType": "DEPOSIT",
+  "amount": 1517.1,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-97881",
+  "date": [
+   2026,
+   10,
+   13,
+   13,
+   9,
+   14
+  ],
+  "accountNo": "ACC-1075",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 2164.23,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-94829",
+  "date": "2026-10-13T21:02:47Z",
+  "accountNo": "ACC-1017",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 2837.18,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-81642",
+  "date": "2026-10-15T00:25:53+05:30",
+  "accountNo": "ACC-1034",
+  "transactionType": "DISBURSEMENT",
+  "amount": 15216.72,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-13774",
+  "date": "2026-10-15T06:21:48Z",
+  "accountNo": "ACC-1068",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 3060.37,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-70138",
+  "date": "2026-10-15T20:56:54-04:00",
+  "accountNo": "ACC-1010",
+  "transactionType": "REVERSAL",
+  "amount": -3755.63,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-68272",
+  "date": 1792262767000,
+  "accountNo": "ACC-1047",
+  "transactionType": "DEPOSIT",
+  "amount": 4346.58,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-35504",
+  "date": [
+   2026,
+   10,
+   18,
+   4,
+   13,
+   54
+  ],
+  "accountNo": "ACC-1013",
+  "transactionType": "DEPOSIT",
+  "amount": 2383.12,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-81846",
+  "date": [
+   2026,
+   10,
+   18,
+   10,
+   16,
+   52
+  ],
+  "accountNo": "ACC-1017",
+  "transactionType": "DEPOSIT",
+  "amount": 1728.21,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-38382",
+  "date": 1792337424000,
+  "accountNo": "ACC-1060",
+  "transactionType": "DEPOSIT",
+  "amount": 4978.29,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-45757",
+  "date": "2026-10-19T05:52:11+05:30",
+  "accountNo": "ACC-1053",
+  "transactionType": "DEPOSIT",
+  "amount": 4073.68,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-44530",
+  "date": [
+   2026,
+   10,
+   19,
+   3,
+   45,
+   31
+  ],
+  "accountNo": "ACC-1019",
+  "transactionType": "TRANSFER",
+  "amount": 1174.3,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-55586",
+  "date": 1792392178000,
+  "accountNo": "ACC-1059",
+  "transactionType": "TRANSFER",
+  "amount": 1562.48,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-53726",
+  "date": 1792426833000,
+  "accountNo": "ACC-1042",
+  "transactionType": "REPAYMENT",
+  "amount": 4872.61,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-48288",
+  "date": "2026-10-19T19:10:08Z",
+  "accountNo": "ACC-1024",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 3467.98,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-18336",
+  "date": 1792519605000,
+  "accountNo": "ACC-1073",
+  "transactionType": "REPAYMENT",
+  "amount": 2257.69,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-73551",
+  "date": 1792594359000,
+  "accountNo": "ACC-1037",
+  "transactionType": "DEPOSIT",
+  "amount": 2515.11,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-51427",
+  "date": "2026-10-22T04:59:43+01:00",
+  "accountNo": "ACC-1057",
+  "transactionType": "REPAYMENT",
+  "amount": 3232.31,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-54657",
+  "date": [
+   2026,
+   10,
+   23,
+   21,
+   3,
+   55
+  ],
+  "accountNo": "ACC-1053",
+  "transactionType": "DEPOSIT",
+  "amount": 2475.44,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-25908",
+  "date": "2026-10-25T23:55:03-04:00",
+  "accountNo": "ACC-1063",
+  "transactionType": "DISBURSEMENT",
+  "amount": 30241.97,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-39428",
+  "date": "2026-10-26T13:37:10Z",
+  "accountNo": "ACC-1015",
+  "transactionType": "DISBURSEMENT",
+  "amount": 22487.62,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-84923",
+  "date": [
+   2026,
+   10,
+   28,
+   11,
+   47,
+   24
+  ],
+  "accountNo": "ACC-1029",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 1110.85,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-23928",
+  "date": 1793283834000,
+  "accountNo": "ACC-1025",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 278.39,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-96847",
+  "date": "2026-10-30T21:04:01+05:30",
+  "accountNo": "ACC-1054",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 207.49,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-79915",
+  "date": [
+   2026,
+   10,
+   31,
+   2,
+   12,
+   29
+  ],
+  "accountNo": "ACC-1071",
+  "transactionType": "DEPOSIT",
+  "amount": 2236.79,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-89956",
+  "date": 1793449693000,
+  "accountNo": "ACC-1015",
+  "transactionType": "TRANSFER",
+  "amount": 3394.22,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-34710",
+  "date": "2026-11-01T01:31:39+05:30",
+  "accountNo": "ACC-1020",
+  "transactionType": "DEPOSIT",
+  "amount": 3525.11,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-56703",
+  "date": [
+   2026,
+   10,
+   31,
+   20,
+   15,
+   0
+  ],
+  "accountNo": "ACC-1072",
+  "transactionType": "WITHDRAWAL",
+  "amount": 3371.25,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-71994",
+  "date": 1793546502000,
+  "accountNo": "ACC-1001",
+  "transactionType": "WITHDRAWAL",
+  "amount": 3183.45,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-34732",
+  "date": 1793608595000,
+  "accountNo": "ACC-1023",
+  "transactionType": "WITHDRAWAL",
+  "amount": 3236.39,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-31022",
+  "date": "2026-11-02T14:33:25+05:30",
+  "accountNo": "ACC-1067",
+  "transactionType": "DEPOSIT",
+  "amount": 2496.73,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-82731",
+  "date": "2026-11-03T04:40:45Z",
+  "accountNo": "ACC-1050",
+  "transactionType": "DEPOSIT",
+  "amount": 3394.2,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-61171",
+  "date": 1793730309000,
+  "accountNo": "ACC-1014",
+  "transactionType": "DEPOSIT",
+  "amount": 1969.07,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-86334",
+  "date": [
+   2026,
+   11,
+   4,
+   4,
+   38,
+   52
+  ],
+  "accountNo": "ACC-1078",
+  "transactionType": {
+   "id": 5,
+   "code": "transactionType.transfer",
+   "value": "Transfer"
+  },
+  "amount": 811.12,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-56821",
+  "date": "2026-11-04T16:01:22+01:00",
+  "accountNo": "ACC-1035",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 2157.92,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-79862",
+  "date": "2026-11-04T20:08:00Z",
+  "accountNo": "ACC-1023",
+  "transactionType": "REVERSAL",
+  "amount": -4294.69,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-51254",
+  "date": "2026-11-04T22:29:36Z",
+  "accountNo": "ACC-1044",
+  "transactionType": "TRANSFER",
+  "amount": 1052.57,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-13563",
+  "date": [
+   2026,
+   11,
+   5,
+   0,
+   8,
+   25
+  ],
+  "accountNo": "ACC-1069",
+  "transactionType": "REPAYMENT",
+  "amount": 1031.73,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-48146",
+  "date": [
+   2026,
+   11,
+   6,
+   18,
+   28,
+   56
+  ],
+  "accountNo": "ACC-1027",
+  "transactionType": "FEE",
+  "amount": 29.2,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-88398",
+  "date": [
+   2026,
+   11,
+   8,
+   4,
+   58,
+   3
+  ],
+  "accountNo": "ACC-1038",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 804.55,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-25742",
+  "date": [
+   2026,
+   11,
+   8,
+   23,
+   55,
+   53
+  ],
+  "accountNo": "ACC-1007",
+  "transactionType": "DEPOSIT",
+  "amount": 3519.27,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-95815",
+  "date": 1794241024000,
+  "accountNo": "ACC-1022",
+  "transactionType": "DEPOSIT",
+  "amount": 3141.74,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-29771",
+  "date": "2026-11-10T00:23:40+05:30",
+  "accountNo": "ACC-1020",
+  "transactionType": "REPAYMENT",
+  "amount": 1800.01,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-51615",
+  "date": "2026-11-10T06:18:07Z",
+  "accountNo": "ACC-1072",
+  "transactionType": "DEPOSIT",
+  "amount": 1199.88,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-33914",
+  "date": 1794401266000,
+  "accountNo": "ACC-1067",
+  "transactionType": "DEPOSIT",
+  "amount": 1088.33,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-63477",
+  "date": "2026-11-11T21:52:57-04:00",
+  "accountNo": "ACC-1028",
+  "transactionType": "DEPOSIT",
+  "amount": 2648.2,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-10696",
+  "date": [
+   2026,
+   11,
+   13,
+   21,
+   20,
+   8
+  ],
+  "accountNo": "ACC-1011",
+  "transactionType": "REPAYMENT",
+  "amount": 3314.6,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-59093",
+  "date": "2026-11-15T00:28:59Z",
+  "accountNo": "ACC-1032",
+  "transactionType": "DEPOSIT",
+  "amount": 3950.27,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-94785",
+  "date": 1794833043000,
+  "accountNo": "ACC-1061",
+  "transactionType": "TRANSFER",
+  "amount": 3897.01,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-32378",
+  "date": 1794849599000,
+  "accountNo": "ACC-1038",
+  "transactionType": "TRANSFER",
+  "amount": 3605.9,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-81442",
+  "date": "2026-11-17T20:10:34Z",
+  "accountNo": "ACC-1030",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 3186.47,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-45140",
+  "date": "2026-11-17T22:54:41Z",
+  "accountNo": "ACC-1054",
+  "transactionType": "TRANSFER",
+  "amount": 4591.74,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-92551",
+  "date": "2026-11-18T16:04:15+05:30",
+  "accountNo": "ACC-1032",
+  "transactionType": "REPAYMENT",
+  "amount": 1763.77,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-69760",
+  "date": "2026-11-18T21:32:29+01:00",
+  "accountNo": "ACC-1075",
+  "transactionType": "DEPOSIT",
+  "amount": 3677.49,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-70060",
+  "date": "2026-11-20T03:18:32+01:00",
+  "accountNo": "ACC-1042",
+  "transactionType": "DISBURSEMENT",
+  "amount": 5715.43,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-30170",
+  "date": 1795196368000,
+  "accountNo": "ACC-1060",
+  "transactionType": "DEPOSIT",
+  "amount": 240.85,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-83662",
+  "date": "2026-11-20T22:21:55-04:00",
+  "accountNo": "ACC-1010",
+  "transactionType": "REPAYMENT",
+  "amount": 2157.97,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-60936",
+  "date": "2026-11-21T01:52:34-04:00",
+  "accountNo": "ACC-1069",
+  "transactionType": {
+   "id": 4,
+   "code": "transactionType.repayment",
+   "value": "Repayment"
+  },
+  "amount": 807.45,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-87810",
+  "date": [
+   2026,
+   11,
+   21,
+   8,
+   28,
+   29
+  ],
+  "accountNo": "ACC-1031",
+  "transactionType": "TRANSFER",
+  "amount": 1563.64,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-11505",
+  "date": "2026-11-22T15:40:50-04:00",
+  "accountNo": "ACC-1033",
+  "transactionType": "DEPOSIT",
+  "amount": 4417.47,
+  "maker": "user-01"
+ },
+ {
+  "transactionId": "TX-93586",
+  "date": 1795430926000,
+  "accountNo": "ACC-1042",
+  "transactionType": "WITHDRAWAL",
+  "amount": 2798.85,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-13242",
+  "date": [
+   2026,
+   11,
+   23,
+   22,
+   15,
+   7
+  ],
+  "accountNo": "ACC-1022",
+  "transactionType": "REPAYMENT",
+  "amount": 1005.18,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-30546",
+  "date": "2026-11-24T10:12:57Z",
+  "accountNo": "ACC-1050",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 865.19,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-21211",
+  "date": 1795523756000,
+  "accountNo": "ACC-1017",
+  "transactionType": "REPAYMENT",
+  "amount": 2869.26,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-82480",
+  "date": "2026-11-28T19:20:17Z",
+  "accountNo": "ACC-1022",
+  "transactionType": "REPAYMENT",
+  "amount": 3681.7,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-94665",
+  "date": 1795905865000,
+  "accountNo": "ACC-1035",
+  "transactionType": "REVERSAL",
+  "amount": -774.81,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-47952",
+  "date": 1795935888000,
+  "accountNo": "ACC-1047",
+  "transactionType": "DEPOSIT",
+  "amount": 2920.97,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-49668",
+  "date": 1796042957000,
+  "accountNo": "ACC-1044",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 273.19,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-45891",
+  "date": "2026-11-30T17:59:34Z",
+  "accountNo": "ACC-1035",
+  "transactionType": "DEPOSIT",
+  "amount": 3814.61,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-57177",
+  "date": 1796082578000,
+  "accountNo": "ACC-1041",
+  "transactionType": {
+   "id": 4,
+   "code": "transactionType.repayment",
+   "value": "Repayment"
+  },
+  "amount": 2352.8,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-78579",
+  "date": "2026-12-01T05:13:09Z",
+  "accountNo": "ACC-1067",
+  "transactionType": {
+   "id": 4,
+   "code": "transactionType.repayment",
+   "value": "Repayment"
+  },
+  "amount": 1480.41,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-44763",
+  "date": "2026-12-01T09:12:33+01:00",
+  "accountNo": "ACC-1053",
+  "transactionType": "DEPOSIT",
+  "amount": 1827.98,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-77316",
+  "date": "2026-12-01T17:30:51+05:30",
+  "accountNo": "ACC-1035",
+  "transactionType": "DEPOSIT",
+  "amount": 1064.28,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-31261",
+  "date": "2026-12-03T21:14:48Z",
+  "accountNo": "ACC-1079",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 228.99,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-77524",
+  "date": [
+   2026,
+   12,
+   5,
+   12,
+   7,
+   4
+  ],
+  "accountNo": "ACC-1004",
+  "transactionType": "WITHDRAWAL",
+  "amount": 3718.03,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-52735",
+  "date": 1796557112000,
+  "accountNo": "ACC-1028",
+  "transactionType": "WITHDRAWAL",
+  "amount": 4248.22,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-94626",
+  "date": "2026-12-06T14:05:33Z",
+  "accountNo": "ACC-1016",
+  "transactionType": "WITHDRAWAL",
+  "amount": 1845.36,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-65179",
+  "date": 1796570144000,
+  "accountNo": "ACC-1002",
+  "transactionType": "REPAYMENT",
+  "amount": 1360.26,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-35781",
+  "date": "2026-12-07T06:04:41Z",
+  "accountNo": "ACC-1026",
+  "transactionType": "DEPOSIT",
+  "amount": 2180.7,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-22080",
+  "date": 1796625612000,
+  "accountNo": "ACC-1011",
+  "transactionType": "FEE",
+  "amount": 4.71,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-31153",
+  "date": [
+   2026,
+   12,
+   8,
+   0,
+   7,
+   51
+  ],
+  "accountNo": "ACC-1022",
+  "transactionType": "WITHDRAWAL",
+  "amount": 2955.26,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-49965",
+  "date": "2026-12-08T09:55:33+01:00",
+  "accountNo": "ACC-1077",
+  "transactionType": "REPAYMENT",
+  "amount": 135.97,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-25992",
+  "date": "2026-12-09T19:08:51Z",
+  "accountNo": "ACC-1060",
+  "transactionType": {
+   "id": 3,
+   "code": "transactionType.disbursement",
+   "value": "Disbursement"
+  },
+  "amount": 2743.11,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-69958",
+  "date": [
+   2026,
+   12,
+   11,
+   20,
+   59,
+   46
+  ],
+  "accountNo": "ACC-1070",
+  "transactionType": "WITHDRAWAL",
+  "amount": 2577.74,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-85055",
+  "date": "2026-12-12T05:47:44+01:00",
+  "accountNo": "ACC-1033",
+  "transactionType": "REPAYMENT",
+  "amount": 2482.32,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-23298",
+  "date": [
+   2026,
+   12,
+   12,
+   13,
+   9,
+   27
+  ],
+  "accountNo": "ACC-1032",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 3310.46,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-28598",
+  "date": [
+   2026,
+   12,
+   13,
+   18,
+   56,
+   52
+  ],
+  "accountNo": "ACC-1034",
+  "transactionType": "REPAYMENT",
+  "amount": 3141.76,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-65340",
+  "date": "2026-12-15T09:01:46+01:00",
+  "accountNo": "ACC-1028",
+  "transactionType": "REPAYMENT",
+  "amount": 467.9,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-85016",
+  "date": "2026-12-15T19:12:03+01:00",
+  "accountNo": "ACC-1063",
+  "transactionType": {
+   "id": 4,
+   "code": "transactionType.repayment",
+   "value": "Repayment"
+  },
+  "amount": 3074.63,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-34047",
+  "date": [
+   2026,
+   12,
+   16,
+   17,
+   1,
+   54
+  ],
+  "accountNo": "ACC-1027",
+  "transactionType": "DEPOSIT",
+  "amount": 3955.68,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-97870",
+  "date": "2026-12-18T05:36:38Z",
+  "accountNo": "ACC-1017",
+  "transactionType": "REPAYMENT",
+  "amount": 3663.17,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-77233",
+  "date": [
+   2026,
+   12,
+   18,
+   11,
+   58,
+   19
+  ],
+  "accountNo": "ACC-1043",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 4819.78,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-13101",
+  "date": 1797674058000,
+  "accountNo": "ACC-1030",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 4132.86,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-97108",
+  "date": 1797687416000,
+  "accountNo": "ACC-1014",
+  "transactionType": "DEPOSIT",
+  "amount": 4990.85,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-91129",
+  "date": [
+   2026,
+   12,
+   20,
+   4,
+   33,
+   24
+  ],
+  "accountNo": "ACC-1053",
+  "transactionType": "TRANSFER",
+  "amount": 3507.28,
+  "maker": "user-08"
+ },
+ {
+  "transactionId": "TX-74856",
+  "date": [
+   2026,
+   12,
+   20,
+   12,
+   41,
+   57
+  ],
+  "accountNo": "ACC-1049",
+  "transactionType": "REPAYMENT",
+  "amount": 1976.38,
+  "maker": "user-07"
+ },
+ {
+  "transactionId": "TX-22851",
+  "date": "2026-12-20T19:36:41+05:30",
+  "accountNo": "ACC-1061",
+  "transactionType": "REPAYMENT",
+  "amount": 4942.62,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-46887",
+  "date": "2026-12-21T07:07:26+01:00",
+  "accountNo": "ACC-1055",
+  "transactionType": "REVERSAL",
+  "amount": -1271.78,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-82672",
+  "date": "2026-12-21T20:01:17Z",
+  "accountNo": "ACC-1035",
+  "transactionType": "REVERSAL",
+  "amount": -3244.48,
+  "maker": "user-05"
+ },
+ {
+  "transactionId": "TX-65852",
+  "date": "2026-12-22T03:34:56+01:00",
+  "accountNo": "ACC-1056",
+  "transactionType": "WITHDRAWAL",
+  "amount": 4251.99,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-96804",
+  "date": "2026-12-22T19:24:31+05:30",
+  "accountNo": "ACC-1042",
+  "transactionType": "WITHDRAWAL",
+  "amount": 289.25,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-BAD-JSON-DATE",
+  "date": "yesterday"
+ },
+ {
+  "transactionId": "TX-62307",
+  "date": [
+   2026,
+   12,
+   22,
+   17,
+   41,
+   26
+  ],
+  "accountNo": "ACC-1012",
+  "transactionType": {
+   "id": 1,
+   "code": "transactionType.deposit",
+   "value": "Deposit"
+  },
+  "amount": 2814.84,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-56616",
+  "date": "2026-12-23T07:06:10+05:30",
+  "accountNo": "ACC-1073",
+  "transactionType": "REPAYMENT",
+  "amount": 4957.57,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-36056",
+  "date": [
+   2026,
+   12,
+   23,
+   8,
+   34,
+   56
+  ],
+  "accountNo": "ACC-1026",
+  "transactionType": "TRANSFER",
+  "amount": 1241.5,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-10643",
+  "date": "2026-12-23T19:51:20+05:30",
+  "accountNo": "ACC-1004",
+  "transactionType": "WITHDRAWAL",
+  "amount": 218.53,
+  "maker": "user-03"
+ },
+ {
+  "transactionId": "TX-17920",
+  "date": [
+   2026,
+   12,
+   24,
+   14,
+   3,
+   54
+  ],
+  "accountNo": "ACC-1055",
+  "transactionType": "DEPOSIT",
+  "amount": 446.52,
+  "maker": "user-10"
+ },
+ {
+  "transactionId": "TX-75163",
+  "date": "2026-12-24T23:23:10-04:00",
+  "accountNo": "ACC-1058",
+  "transactionType": "REPAYMENT",
+  "amount": 1744.7,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-38668",
+  "date": "2026-12-26T07:19:14+01:00",
+  "accountNo": "ACC-1003",
+  "transactionType": "TRANSFER",
+  "amount": 4925.81,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-56745",
+  "date": 1798280376000,
+  "accountNo": "ACC-1078",
+  "transactionType": "TRANSFER",
+  "amount": 3156.4,
+  "maker": "user-04"
+ },
+ {
+  "transactionId": "TX-43570",
+  "date": [
+   2026,
+   12,
+   27,
+   18,
+   43,
+   44
+  ],
+  "accountNo": "ACC-1063",
+  "transactionType": {
+   "id": 5,
+   "code": "transactionType.transfer",
+   "value": "Transfer"
+  },
+  "amount": 1372.85,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-76369",
+  "date": 1798455686000,
+  "accountNo": "ACC-1072",
+  "transactionType": {
+   "id": 4,
+   "code": "transactionType.repayment",
+   "value": "Repayment"
+  },
+  "amount": 2969.26,
+  "maker": "user-06"
+ },
+ {
+  "transactionId": "TX-38778",
+  "date": "2026-12-28T15:21:44Z",
+  "accountNo": "ACC-1027",
+  "transactionType": "DEPOSIT",
+  "amount": 807.51,
+  "maker": "user-02"
+ },
+ {
+  "transactionId": "TX-92138",
+  "date": "2026-12-28T18:35:14Z",
+  "accountNo": "ACC-1025",
+  "transactionType": "REPAYMENT",
+  "amount": 182.97,
+  "maker": "user-11"
+ },
+ {
+  "transactionId": "TX-30284",
+  "date": "2026-12-30T09:40:16+05:30",
+  "accountNo": "ACC-1080",
+  "transactionType": "DEPOSIT",
+  "amount": 3546.59,
+  "maker": "user-09"
+ },
+ {
+  "transactionId": "TX-76545",
+  "date": "2026-12-30T08:35:25+01:00",
+  "accountNo": "ACC-1029",
+  "transactionType": "REVERSAL",
+  "amount": -1732.29,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-64275",
+  "date": "2026-12-31T00:19:29Z",
+  "accountNo": "ACC-1018",
+  "transactionType": {
+   "id": 3,
+   "code": "transactionType.disbursement",
+   "value": "Disbursement"
+  },
+  "amount": 44765.19,
+  "maker": "user-12"
+ },
+ {
+  "transactionId": "TX-61547",
+  "date": "2026-12-31T03:38:05-04:00",
+  "accountNo": "ACC-1032",
+  "transactionType": {
+   "id": 2,
+   "code": "transactionType.withdrawal",
+   "value": "Withdrawal"
+  },
+  "amount": 2395.31,
+  "maker": "user-09"
+ }
+]
