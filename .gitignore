@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ruff_cache/
+
+# Local data: never commit real audit logs or databases
+*.db
+*.db-journal
+*.sqlite3
+exports/
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
