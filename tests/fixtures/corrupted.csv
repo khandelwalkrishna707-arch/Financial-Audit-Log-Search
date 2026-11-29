@@ -1,0 +1,10 @@
+transaction_id,event_date,account_id,action_type,amount,user_id
+TX-3001,2026-04-01T10:00:00Z,ACC-1,DEPOSIT,10.00,user-01
+,2026-04-01T11:00:00Z,ACC-1,DEPOSIT,10.00,user-01
+TX-3002,,ACC-1,DEPOSIT,10.00,user-01
+TX-3003,not a date,ACC-1,DEPOSIT,10.00,user-01
+TX-3004,2026-04-02
+TX-3005,2026-04-03T10:00:00Z,ACC-1,DEPOSIT,ten dollars,user-01
+TX-3006,2026-04-03T10:00:00Z,ACC-1,DEPOSIT,10.00,user-01,extra
+
+TX-3007,"2026-04-04T10:00:00Z",ACC-1,"Note, with comma",10.00,user-01
