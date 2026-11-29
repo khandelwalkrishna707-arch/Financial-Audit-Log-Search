@@ -1,0 +1,9 @@
+[
+  {"transactionId": "TX-4001", "date": "2026-05-01T09:00:00Z", "accountNo": "ACC-7",
+   "transactionType": {"id": 1, "code": "transactionType.deposit", "value": "Deposit"},
+   "amount": 120.5, "maker": "mifos"},
+  {"transactionId": "TX-4002", "date": [2026, 5, 2], "accountNo": "ACC-7",
+   "transactionType": "Repayment", "amount": "75.25", "maker": "mifos"},
+  {"transactionId": "TX-4003", "date": 1777712400000, "accountNo": 8,
+   "transactionType": "WITHDRAWAL", "amount": 40, "maker": "admin"}
+]
