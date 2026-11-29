@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit Log Search</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Audit Log Search</h1>
+      <p class="muted">Local only &middot; 127.0.0.1 &middot; v{{ version }}</p>
+    </div>
+    <dl class="stats" id="stats">
+      <div><dt>Records</dt><dd>{{ stats.records }}</dd></div>
+      <div><dt>Transactions</dt><dd>{{ stats.transactions }}</dd></div>
+      <div><dt>Earliest</dt><dd>{{ stats.earliest or '–' }}</dd></div>
+      <div><dt>Latest</dt><dd>{{ stats.latest or '–' }}</dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <form id="search" class="card" autocomplete="off">
+      <fieldset class="modes">
+        <legend>Search by</legend>
+        <label><input type="radio" name="mode" value="range" checked> Date range</label>
+        <label><input type="radio" name="mode" value="id"> Transaction ID</label>
+        <label><input type="radio" name="mode" value="prefix"> ID prefix</label>
+      </fieldset>
+
+      <div class="grid">
+        <label data-mode="id prefix">Transaction ID
+          <input name="id" placeholder="TX-98721"></label>
+        <label data-mode="range">From
+          <input name="from" placeholder="2026-01-01"></label>
+        <label data-mode="range">To
+          <input name="to" placeholder="2026-03-31"></label>
+        <label>Action
+          <input name="action" placeholder="DEPOSIT"></label>
+        <label>User
+          <input name="user" placeholder="user-03"></label>
+        <label>Account
+          <input name="account" placeholder="ACC-1001"></label>
+        <label>Min amount
+          <input name="min" inputmode="decimal"></label>
+        <label>Max amount
+          <input name="max" inputmode="decimal"></label>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Search</button>
+        <a id="export" class="button secondary" href="#" aria-disabled="true">Export CSV</a>
+        <span id="status" class="muted" role="status"></span>
+      </div>
+    </form>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table id="results">
+          <thead>
+            <tr>
+              <th>Transaction ID</th><th>Event date (UTC)</th><th>Account</th>
+              <th>Action</th><th class="num">Amount</th><th>User</th><th>Source file</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="7" class="muted">Run a search to see records.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
