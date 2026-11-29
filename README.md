@@ -48,7 +48,7 @@ Each [GitHub Release](https://github.com/khandelwalkrishna707-arch/Financial-Aud
 has a ready-to-install package attached:
 
 ```bash
-pip install https://github.com/khandelwalkrishna707-arch/Financial-Audit-Log-Search/releases/download/v1.0.0/audit_log_search-1.0.0-py3-none-any.whl
+pip install https://github.com/khandelwalkrishna707-arch/Financial-Audit-Log-Search/releases/download/v1.0.1/audit_log_search-1.0.1-py3-none-any.whl
 audit-search --help
 ```
 
@@ -208,3 +208,7 @@ docs/          architecture.md, date_formats.md, data_privacy.md
 
 Design details: [docs/architecture.md](docs/architecture.md). How to
 contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Krishna Khandelwal.

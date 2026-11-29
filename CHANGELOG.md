@@ -3,6 +3,13 @@
 All notable changes to this project are listed here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-11-29
+
+### Added
+
+- MIT License. The `LICENSE` file is now included in the package and declared
+  in its metadata.
+
 ## [1.0.0] - 2026-11-29
 
 First complete release of the Financial Audit Log Search tool. It implements
@@ -35,4 +42,5 @@ the technical design document for Project G395.
 - Import: about 0.2 s (target under 3.0 s).
 - Indexed queries: under 4 ms p95 (target under 50 ms).
 
+[1.0.1]: https://github.com/khandelwalkrishna707-arch/Financial-Audit-Log-Search/releases/tag/v1.0.1
 [1.0.0]: https://github.com/khandelwalkrishna707-arch/Financial-Audit-Log-Search/releases/tag/v1.0.0
