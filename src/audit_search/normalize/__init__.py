@@ -1,1 +1,1 @@
-"""Normalization layer: turns messy raw values into one consistent format."""
+"""Normalisation layer: one consistent format for dates, amounts and text."""

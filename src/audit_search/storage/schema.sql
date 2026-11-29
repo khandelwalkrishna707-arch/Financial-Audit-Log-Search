@@ -1,22 +1,43 @@
--- One table holds every cleaned audit event.
+-- Financial Audit Log Search: SQLite schema (version 1).
+-- event_date is ISO 8601 UTC text (e.g. 2026-03-14T09:30:00Z), so text order is
+-- chronological order and idx_tx_date serves date-range queries directly.
+
 CREATE TABLE IF NOT EXISTS audit_events (
     id             INTEGER PRIMARY KEY,
-    transaction_id TEXT    NOT NULL,
-    event_date     TEXT    NOT NULL,            -- ISO 8601 UTC, e.g. 2026-03-14T09:30:00Z
+    transaction_id TEXT NOT NULL,
+    event_date     TEXT NOT NULL,   -- ISO 8601 UTC
     account_id     TEXT,
-    action_type    TEXT    NOT NULL DEFAULT '', -- e.g. DEPOSIT, WITHDRAWAL; '' when unknown
-    amount_cents   INTEGER,                     -- money in whole cents: 12.50 is stored as 1250
+    action_type    TEXT,            -- e.g. DEPOSIT, WITHDRAWAL, DISBURSEMENT
+    amount         REAL,
     user_id        TEXT,
-    source_file    TEXT,
-
-    -- Duplicate rule: the same transaction, at the same moment, doing the same action,
-    -- is the same audit event.
-    UNIQUE (transaction_id, event_date, action_type)
+    source_file    TEXT,            -- provenance: file the row came from
+    file_hash      TEXT,            -- provenance: SHA-256 of that file
+    imported_at    TEXT             -- provenance: ISO 8601 UTC import time
 );
 
--- B-tree index for date-range searches. ISO UTC text sorts in time order.
-CREATE INDEX IF NOT EXISTS idx_tx_date ON audit_events (event_date);
+-- idx_tx_id serves exact and prefix ID lookups (transaction_id is its first
+-- column) and is also the duplicate key: the same transaction at the same moment
+-- is one event. Its second column lets SQLite return an ID's events already
+-- sorted by date. A separate single-column index would never be chosen.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_tx_id ON audit_events(transaction_id, event_date);
+CREATE INDEX IF NOT EXISTS idx_tx_date ON audit_events(event_date);
 
--- B-tree index for transaction-ID searches (exact `= ?` and prefix `LIKE ?`).
--- The search queries name it with INDEXED BY, so they always use it (issue #4).
-CREATE INDEX IF NOT EXISTS idx_tx_id ON audit_events (transaction_id);
+-- Indexes for the optional user and action filters.
+CREATE INDEX IF NOT EXISTS idx_user   ON audit_events(user_id);
+CREATE INDEX IF NOT EXISTS idx_action ON audit_events(action_type);
+
+-- One row per import, so reviewers can see where the data came from.
+CREATE TABLE IF NOT EXISTS import_runs (
+    id          INTEGER PRIMARY KEY,
+    source_file TEXT NOT NULL,
+    file_hash   TEXT NOT NULL,
+    imported_at TEXT NOT NULL,
+    policy      TEXT NOT NULL,
+    rows_read   INTEGER NOT NULL,
+    inserted    INTEGER NOT NULL,
+    duplicates  INTEGER NOT NULL,
+    updated     INTEGER NOT NULL,
+    rejected    INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_import_hash ON import_runs(file_hash);

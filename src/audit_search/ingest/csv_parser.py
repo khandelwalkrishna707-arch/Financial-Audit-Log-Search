@@ -1,33 +1,78 @@
-"""Stream a CSV file one row at a time, so a huge file never has to fit in memory."""
+"""Stream CSV audit logs row by row, so large files never load into memory at once."""
 
 from __future__ import annotations
 
 import csv
+import sys
 from collections.abc import Iterator
 from pathlib import Path
 
-from audit_search.models import RawRecord
+from audit_search.errors import IngestError
+from audit_search.models import RawRecord, Rejection
+
+_CANDIDATE_DELIMITERS = ",;\t|"
+
+# Allow long free-text cells (the default limit is 128 KiB).
+csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 
-def iter_csv(path: str | Path) -> Iterator[RawRecord]:
-    """Yield one RawRecord per data row. The first row must be the header.
+def detect_delimiter(header_line: str, suffix: str = "") -> str:
+    """Pick the delimiter that occurs most often in the header line (comma by default)."""
+    if suffix.lower() == ".tsv":
+        return "\t"
+    counts = {d: header_line.count(d) for d in _CANDIDATE_DELIMITERS}
+    best = max(counts, key=lambda d: counts[d])
+    return best if counts[best] > 0 else ","
 
-    * "utf-8-sig" removes the invisible BOM that Excel puts at the start of CSV files.
-    * newline="" lets the csv module handle line breaks inside quoted fields correctly.
-    * A row with MORE values than the header is marked as an error (columns would shift).
-      A row with FEWER values just has the missing fields as None.
+
+def iter_csv(path: Path) -> Iterator[RawRecord | Rejection]:
+    """Yield one :class:`RawRecord` per data row, or a :class:`Rejection` for a broken row.
+
+    A row whose column count differs from the header is rejected instead of being
+    guessed at, because padding or truncating it would shift values into the wrong
+    columns. Empty cells are fine: they are treated as missing fields.
     """
-    with open(path, encoding="utf-8-sig", newline="") as handle:
-        reader = csv.DictReader(handle)
+    try:
+        fh = path.open(newline="", encoding="utf-8-sig")
+    except OSError as exc:
+        raise IngestError(f"cannot open {path}: {exc.strerror or exc}") from None
+    with fh:
         try:
-            for row in reader:
-                location = f"line {reader.line_num}"
-                extra = row.pop(None, None)  # DictReader puts surplus values under the key None
-                error = f"row has {len(extra)} more value(s) than the header" if extra else None
-                yield RawRecord(location, row, error)
+            first_line = fh.readline()
+            fh.seek(0)
+            reader = csv.reader(fh, delimiter=detect_delimiter(first_line, path.suffix))
+            header = next(reader, None)
+        except UnicodeDecodeError as exc:
+            raise _not_utf8(path, exc) from None
         except csv.Error as exc:
-            # e.g. a field over 128 KB, or a NUL byte on Python 3.10. After this the reader
-            # cannot tell where the next row starts, so the file stops with a clear message.
-            # (reader.reader is the low-level reader: its line count is updated even on failure)
-            line = reader.reader.line_num
-            raise ValueError(f"CSV format error near line {line}: {exc}") from None
+            raise IngestError(f"{path.name}: cannot read CSV header: {exc}") from None
+        if header is None:
+            return
+        header = [name.strip() for name in header]
+        if not any(header):
+            raise IngestError(f"{path.name}: the first line must be a header row")
+
+        while True:
+            try:
+                row = next(reader)
+            except StopIteration:
+                return
+            except csv.Error as exc:
+                yield Rejection(f"line {reader.line_num}", f"unreadable CSV row: {exc}")
+                continue
+            except UnicodeDecodeError as exc:
+                raise _not_utf8(path, exc) from None
+
+            if not row or all(not cell.strip() for cell in row):
+                continue  # blank line
+            location = f"line {reader.line_num}"
+            if len(row) != len(header):
+                yield Rejection(
+                    location, f"malformed row: expected {len(header)} columns, found {len(row)}"
+                )
+                continue
+            yield RawRecord(location, dict(zip(header, row, strict=True)))
+
+
+def _not_utf8(path: Path, exc: UnicodeDecodeError) -> IngestError:
+    return IngestError(f"{path.name}: file is not valid UTF-8 ({exc.reason}); re-save it as UTF-8")

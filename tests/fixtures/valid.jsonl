@@ -1,0 +1,4 @@
+{"transaction_id": "TX-5001", "timestamp": "2026-06-01T00:00:00Z", "action": "DEPOSIT", "amount": 1}
+{"transaction_id": "TX-5002", "timestamp": "2026-06-02T00:00:00Z", "action": "DEPOSIT", "amount": 2}
+
+{"transaction_id": "TX-5003", "timestamp": "2026-06-03T00:00:00Z", "action": "FEE", "amount": 3}

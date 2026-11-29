@@ -1,129 +1,238 @@
-"""Search queries: transaction ID (exact or prefix) and inclusive date range.
+"""Transaction ID and date-range queries.
 
-Rules every query follows:
-  * `?` placeholders for every value. SQL is written as constant strings, never built
-    with f-strings, + or .format() (tests/unit/test_sql_safety.py enforces this).
-  * Results are always sorted by event_date, transaction_id, action_type, so the same
-    search always gives the same order.
-  * Every query uses an index (checked by EXPLAIN QUERY PLAN in the tests):
-      - ID and prefix searches use idx_tx_id (named with INDEXED BY, so SQLite can't pick
-        another index),
-      - date searches use idx_tx_date.
+Every query is built from fixed SQL fragments joined with ``AND``; user input is
+only ever passed as ``?`` parameters. Results are always ordered by
+``event_date, transaction_id`` (then row id) so the same search gives the same
+order every time.
+
+* Exact ID lookup:  ``transaction_id = ?``                         (uses idx_tx_id)
+* Prefix lookup:    ``transaction_id >= ? AND transaction_id < ?`` (uses idx_tx_id)
+* Date range:       ``event_date BETWEEN ? AND ?``                 (uses idx_tx_date)
+
+The prefix lookup is written as a range rather than ``LIKE 'abc%'`` because
+SQLite's ``LIKE`` is case-insensitive and therefore cannot use the index.
 """
 
 from __future__ import annotations
 
 import sqlite3
-from datetime import datetime, time, timedelta, timezone
+from dataclasses import dataclass, replace
+from datetime import tzinfo
+from typing import Any
 
+from audit_search.errors import NormalizationError, QueryError
 from audit_search.models import Transaction
-from audit_search.normalize.dates import ISO_UTC_FORMAT, normalize_date, parse_datetime
+from audit_search.normalize.dates import UTC, normalize_bound
+from audit_search.normalize.fields import normalize_action, parse_amount
+from audit_search.storage.database import SELECT_COLUMNS, row_to_transaction
 
-_BY_ID_SQL = """
-    SELECT transaction_id, event_date, account_id, action_type, amount_cents, user_id, source_file
-      FROM audit_events INDEXED BY idx_tx_id
-     WHERE transaction_id = ?
-     ORDER BY event_date, transaction_id, action_type
-"""
+_BASE_SQL = "SELECT " + SELECT_COLUMNS + " FROM audit_events"
+_ORDER_SQL = " ORDER BY event_date, transaction_id, id"
 
-# A prefix search is `LIKE 'TX-98%'`. The user's text is escaped first (see _like_prefix), so
-# `%` and `_` typed by the user are plain characters. SQLite only turns LIKE into an index
-# range search when LIKE is case-sensitive, so find_by_prefix() turns on
-# PRAGMA case_sensitive_like before running it. That also makes "TX-" not match "tx-1".
-_LIKE_ESCAPE = "\\"
-_BY_PREFIX_SQL = """
-    SELECT transaction_id, event_date, account_id, action_type, amount_cents, user_id, source_file
-      FROM audit_events INDEXED BY idx_tx_id
-     WHERE transaction_id LIKE ? ESCAPE '\\'
-     ORDER BY event_date, transaction_id, action_type
-"""
-
-# Half-open range [start, end_exclusive): see date_range_bounds() for why.
-_BY_DATE_RANGE_SQL = """
-    SELECT transaction_id, event_date, account_id, action_type, amount_cents, user_id, source_file
-      FROM audit_events
-     WHERE event_date >= ? AND event_date < ?
-     ORDER BY event_date, transaction_id, action_type
-"""
-
-_CASE_SENSITIVE_LIKE_SQL = "PRAGMA case_sensitive_like = ON"
+# The only WHERE fragments a query can contain. Values are always bound with "?".
+_CLAUSES = {
+    "id_exact": "transaction_id = ?",
+    "id_prefix": "transaction_id >= ? AND transaction_id < ?",
+    "start": "event_date >= ?",
+    "end": "event_date <= ?",
+    "range": "event_date BETWEEN ? AND ?",
+    "account_id": "account_id = ?",
+    "user_id": "user_id = ?",
+    "action_type": "action_type = ?",
+    "min_amount": "amount >= ?",
+    "max_amount": "amount <= ?",
+}
 
 
-def row_to_transaction(row: sqlite3.Row) -> Transaction:
-    """Build a Transaction from a database row (columns have the same names as the fields)."""
-    values = dict(row)
-    values.pop("id", None)
-    return Transaction(**values)
+@dataclass(frozen=True)
+class SearchCriteria:
+    """What to look for. Dates must already be normalised ISO 8601 UTC strings.
 
-
-def find_by_id(conn: sqlite3.Connection, transaction_id: str) -> list[Transaction]:
-    """All events whose transaction_id is EXACTLY `transaction_id` (case-sensitive)."""
-    wanted = transaction_id.strip()
-    if not wanted:
-        raise ValueError("transaction ID must not be empty")
-    return _run(conn, _BY_ID_SQL, (wanted,))
-
-
-def find_by_prefix(conn: sqlite3.Connection, prefix: str) -> list[Transaction]:
-    """All events whose transaction_id STARTS WITH `prefix` (e.g. "TX-98" finds "TX-98721").
-
-    `%` and `_` are ordinary characters here, not wildcards. The match is case-sensitive.
-    Note: this turns on `PRAGMA case_sensitive_like` for `conn` (needed for correct,
-    index-backed results), which also affects any other LIKE run on that connection.
+    Build one from raw user input with :func:`build_criteria`.
     """
-    start = prefix.strip()
-    if not start:
-        raise ValueError("prefix must not be empty")
-    conn.execute(_CASE_SENSITIVE_LIKE_SQL)
-    return _run(conn, _BY_PREFIX_SQL, (_like_prefix(start),))
+
+    transaction_id: str | None = None
+    prefix: bool = False
+    start: str | None = None
+    end: str | None = None
+    account_id: str | None = None
+    user_id: str | None = None
+    action_type: str | None = None
+    min_amount: float | None = None
+    max_amount: float | None = None
+    limit: int | None = None
+
+    def is_empty(self) -> bool:
+        return self == SearchCriteria(limit=self.limit)
 
 
-def _like_prefix(prefix: str) -> str:
-    """Turn "A%B_" into the LIKE pattern "A\\%B\\_%": escape the escape character first,
-    then the wildcards, then add one real `%` at the end."""
-    escaped = prefix.replace(_LIKE_ESCAPE, _LIKE_ESCAPE * 2)
-    escaped = escaped.replace("%", _LIKE_ESCAPE + "%").replace("_", _LIKE_ESCAPE + "_")
-    return escaped + "%"
+def build_criteria(
+    *,
+    transaction_id: str | None = None,
+    prefix: bool = False,
+    date_from: Any = None,
+    date_to: Any = None,
+    account_id: str | None = None,
+    user_id: str | None = None,
+    action_type: str | None = None,
+    min_amount: Any = None,
+    max_amount: Any = None,
+    limit: Any = None,
+    assume_tz: tzinfo = UTC,
+) -> SearchCriteria:
+    """Validate raw input (from the CLI, menu or web form) and normalise it.
 
-
-def find_by_date_range(conn: sqlite3.Connection, start: str, end: str) -> list[Transaction]:
-    """All events from `start` to `end`, BOTH included. Accepts any format dates.py accepts."""
-    return _run(conn, _BY_DATE_RANGE_SQL, date_range_bounds(start, end))
-
-
-def date_range_bounds(start: str, end: str) -> tuple[str, str]:
-    """Turn the user's inclusive range into a half-open one: (start, end_exclusive).
-
-    Why: `--to 2026-03-31` normalizes to 2026-03-31T00:00:00Z, the very START of that day.
-    `BETWEEN` would then miss everything later on March 31. So:
-      * a date without a time  -> end_exclusive is the next day at 00:00:00Z
-      * a date with a time      -> end_exclusive is one second later (stored dates have
-                                   one-second precision, so that second is included)
+    Dates go through the same normaliser used at import, so they match stored values.
     """
+    def text(value: Any) -> str | None:
+        value = None if value is None else str(value).strip()
+        return value or None
+
+    tx = text(transaction_id)
+    if prefix and tx is None:
+        raise QueryError("a transaction ID prefix must not be empty")
     try:
-        start_iso = normalize_date(start)
-    except ValueError as exc:
-        raise ValueError(f"bad start date: {exc}") from None
+        start = end = None
+        if text(date_from):
+            start = normalize_bound(date_from, end=False, assume_tz=assume_tz)
+        if text(date_to):
+            end = normalize_bound(date_to, end=True, assume_tz=assume_tz)
+    except NormalizationError as exc:
+        raise QueryError(f"invalid date: {exc}") from None
+    if start and end and start > end:
+        raise QueryError(f"start date {start} is after end date {end}")
     try:
-        end_moment = parse_datetime(end).astimezone(timezone.utc).replace(microsecond=0)
-    except ValueError as exc:
-        raise ValueError(f"bad end date: {exc}") from None
+        low = parse_amount(min_amount) if text(min_amount) else None
+        high = parse_amount(max_amount) if text(max_amount) else None
+    except NormalizationError as exc:
+        raise QueryError(str(exc)) from None
+    if low is not None and high is not None and low > high:
+        raise QueryError(f"minimum amount {low} is greater than maximum amount {high}")
+    row_limit = None
+    if text(limit):
+        try:
+            row_limit = int(str(limit).strip())
+        except ValueError:
+            raise QueryError(f"limit must be a whole number, got {limit!r}") from None
+        if row_limit < 1:
+            raise QueryError("limit must be at least 1")
+    return SearchCriteria(
+        transaction_id=tx,
+        prefix=prefix,
+        start=start,
+        end=end,
+        account_id=text(account_id),
+        user_id=text(user_id),
+        action_type=normalize_action(action_type),
+        min_amount=low,
+        max_amount=high,
+        limit=row_limit,
+    )
 
-    step = timedelta(days=1) if _is_date_only(end, end_moment) else timedelta(seconds=1)
-    end_exclusive = (end_moment + step).strftime(ISO_UTC_FORMAT)
 
-    if start_iso >= end_exclusive:
-        raise ValueError(f"start date {start!r} is after end date {end!r}")
-    return start_iso, end_exclusive
+def build_query(criteria: SearchCriteria) -> tuple[str, list[Any]]:
+    """Return the parameterised SQL and its parameters for ``criteria``."""
+    clauses: list[str] = []
+    params: list[Any] = []
+
+    if criteria.transaction_id is not None:
+        if criteria.prefix:
+            clauses.append(_CLAUSES["id_prefix"])
+            params.extend(_prefix_bounds(criteria.transaction_id))
+        else:
+            clauses.append(_CLAUSES["id_exact"])
+            params.append(criteria.transaction_id)
+
+    if criteria.start is not None and criteria.end is not None:
+        clauses.append(_CLAUSES["range"])
+        params.extend([criteria.start, criteria.end])
+    elif criteria.start is not None:
+        clauses.append(_CLAUSES["start"])
+        params.append(criteria.start)
+    elif criteria.end is not None:
+        clauses.append(_CLAUSES["end"])
+        params.append(criteria.end)
+
+    for name in ("account_id", "user_id", "action_type", "min_amount", "max_amount"):
+        value = getattr(criteria, name)
+        if value is not None:
+            clauses.append(_CLAUSES[name])
+            params.append(value)
+
+    sql = _BASE_SQL
+    if clauses:
+        sql += " WHERE " + " AND ".join(clauses)
+    sql += _ORDER_SQL
+    if criteria.limit is not None:
+        sql += " LIMIT ?"
+        params.append(criteria.limit)
+    return sql, params
 
 
-def _is_date_only(text: str, moment: datetime) -> bool:
-    """True for inputs like "2026-03-31", "31/03/2026" or "20260331" (no time written)."""
-    is_epoch = text.strip().isdigit() and len(text.strip()) >= 9
-    return moment.time() == time(0, 0) and ":" not in text and not is_epoch
+def search(conn: sqlite3.Connection, criteria: SearchCriteria) -> list[Transaction]:
+    """Run a search and return matching records in stable chronological order."""
+    sql, params = build_query(criteria)
+    return [row_to_transaction(row) for row in conn.execute(sql, params)]
 
 
-def _run(conn: sqlite3.Connection, sql: str, params: tuple[str, ...]) -> list[Transaction]:
-    cursor = conn.cursor()
-    cursor.row_factory = sqlite3.Row  # rows readable by column name, on any connection
-    return [row_to_transaction(row) for row in cursor.execute(sql, params)]
+def find_by_id(
+    conn: sqlite3.Connection, transaction_id: str, *, prefix: bool = False
+) -> list[Transaction]:
+    """Exact (default) or prefix lookup by transaction ID. IDs are case-sensitive."""
+    return search(conn, build_criteria(transaction_id=transaction_id, prefix=prefix))
+
+
+def find_in_range(
+    conn: sqlite3.Connection, date_from: Any, date_to: Any, **filters: Any
+) -> list[Transaction]:
+    """Inclusive date-range search; ``filters`` are any other :func:`build_criteria` options."""
+    if date_from in (None, "") or date_to in (None, ""):
+        raise QueryError("a date range needs both a start and an end date")
+    return search(conn, build_criteria(date_from=date_from, date_to=date_to, **filters))
+
+
+def query_plan(conn: sqlite3.Connection, criteria: SearchCriteria) -> str:
+    """Return SQLite's EXPLAIN QUERY PLAN text, used to prove indexes are used."""
+    sql, params = build_query(criteria)
+    rows = conn.execute("EXPLAIN QUERY PLAN " + sql, params).fetchall()
+    return "\n".join(row["detail"] for row in rows)
+
+
+def stats(conn: sqlite3.Connection) -> dict[str, Any]:
+    """Totals for the ``stats`` command and the dashboard header."""
+    totals = conn.execute(
+        "SELECT COUNT(*) AS records, COUNT(DISTINCT transaction_id) AS transactions, "
+        "MIN(event_date) AS earliest, MAX(event_date) AS latest, "
+        "COUNT(DISTINCT source_file) AS files FROM audit_events"
+    ).fetchone()
+    actions = conn.execute(
+        "SELECT COALESCE(action_type, '(none)') AS action, COUNT(*) AS n FROM audit_events "
+        "GROUP BY action_type ORDER BY n DESC, action"
+    ).fetchall()
+    return {
+        "records": totals["records"],
+        "transactions": totals["transactions"],
+        "earliest": totals["earliest"],
+        "latest": totals["latest"],
+        "files": totals["files"],
+        "actions": {row["action"]: row["n"] for row in actions},
+    }
+
+
+def with_limit(criteria: SearchCriteria, limit: int | None) -> SearchCriteria:
+    return replace(criteria, limit=limit)
+
+
+def _prefix_bounds(prefix: str) -> tuple[str, str]:
+    """``"TX-98"`` -> ``("TX-98", "TX-99")``: every string starting with the prefix sorts inside.
+
+    SQLite compares TEXT as UTF-8 bytes, which keeps code-point order, so bumping
+    the last character gives the smallest string that no longer has the prefix.
+    """
+    last = ord(prefix[-1])
+    if last >= 0x10FFFF:  # cannot bump the maximum code point; extend instead
+        return prefix, prefix + "\U0010ffff"
+    following = last + 1
+    if 0xD800 <= following <= 0xDFFF:  # skip surrogates, which are not valid in UTF-8
+        following = 0xE000
+    return prefix, prefix[:-1] + chr(following)

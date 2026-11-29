@@ -1,1 +1,1 @@
-"""Search layer: parameterized, indexed SELECT queries. (Week 2 - your half.)"""
+"""Search layer: parameterised, indexed queries over ``audit_events``."""

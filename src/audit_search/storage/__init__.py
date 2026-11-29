@@ -1,1 +1,1 @@
-"""Storage layer: owns the SQLite schema, batched inserts and the duplicate policy."""
+"""Storage layer: SQLite schema, batched parameterised inserts and the duplicate policy."""

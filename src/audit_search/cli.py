@@ -1,14 +1,6 @@
-"""Command-line entry point: `audit-search <command> [options]`.
+"""Command-line interface: ``audit-search import | find | range | export | stats | menu | web``.
 
-Commands
-  import  -> load a CSV/JSON/JSONL audit log into the database
-  find    -> look up a transaction ID (exact or --prefix)
-  range   -> list events between two dates (both included)
-  menu    -> TODO (week 2): interactive terminal menu
-  --export on find/range -> TODO (week 2): CSV export
-
-The CLI only reads arguments, calls the service functions and prints results.
-It holds no business logic of its own, so the menu and the web UI can reuse the same services.
+Exit codes: 0 success, 1 error (bad file, bad date, write failure), 2 bad usage.
 """
 
 from __future__ import annotations
@@ -17,156 +9,219 @@ import argparse
 import sqlite3
 import sys
 import time
-from contextlib import closing
-from pathlib import Path
+from collections.abc import Sequence
+from typing import TextIO
 
-from audit_search import __version__
-from audit_search.config import DEFAULT_DB_PATH, DEFAULT_DUPLICATE_POLICY, DUPLICATE_POLICIES
-from audit_search.importer import import_file
-from audit_search.models import ImportSummary, Transaction
-from audit_search.normalize.fields import cents_to_str
-from audit_search.search.queries import find_by_date_range, find_by_id, find_by_prefix
-from audit_search.storage.database import connect
-
-REJECTIONS_SHOWN = 20
+from audit_search import __version__, config
+from audit_search.errors import AuditSearchError, NormalizationError
+from audit_search.export.csv_writer import write_csv
+from audit_search.export.formatter import (
+    format_result_footer,
+    format_stats,
+    format_summary,
+    format_table,
+)
+from audit_search.importer import import_paths
+from audit_search.normalize.dates import parse_timezone
+from audit_search.search.queries import SearchCriteria, build_criteria, search, stats
+from audit_search.storage.database import connect, recent_imports
 
 
 def build_parser() -> argparse.ArgumentParser:
-    common = argparse.ArgumentParser(add_help=False)
-    common.add_argument(
-        "--db", default=DEFAULT_DB_PATH, help=f"SQLite database file (default: {DEFAULT_DB_PATH})"
-    )
-
     parser = argparse.ArgumentParser(
         prog="audit-search",
-        description="Index financial audit logs locally and search them by transaction ID or date.",
+        description="Index financial audit logs (CSV/JSON) in a local SQLite file and search them.",
+        epilog="Example: audit-search import --file data/samples/audit-2026.csv",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    commands = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
-
-    # ---- import (done) -----------------------------------------------------------------
-    p_import = commands.add_parser(
-        "import", parents=[common], help="import a CSV, JSON or JSONL audit log"
+    parser.add_argument(
+        "--db",
+        default=config.DEFAULT_DB_PATH,
+        help="SQLite database file (default: %(default)s, or $AUDIT_SEARCH_DB)",
     )
-    p_import.add_argument("--file", required=True, type=Path, help="audit log file to import")
-    p_import.add_argument(
-        "--on-duplicate",
-        choices=DUPLICATE_POLICIES,
-        default=DEFAULT_DUPLICATE_POLICY,
-        help="what to do with events that are already stored (default: %(default)s)",
+    sub = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
+
+    tz = argparse.ArgumentParser(add_help=False)
+    tz.add_argument(
+        "--assume-tz",
+        default=config.DEFAULT_ASSUME_TZ,
+        metavar="TZ",
+        help="timezone for dates without an offset: UTC, +05:30 or Asia/Kolkata (default: UTC)",
     )
-    p_import.set_defaults(handler=cmd_import)
 
-    # ---- search -----------------------------------------------------------------------
-    p_find = commands.add_parser("find", parents=[common], help="find events by transaction ID")
-    p_find.add_argument("--id", required=True, dest="transaction_id", help="transaction ID")
-    p_find.add_argument("--prefix", action="store_true", help="match IDs that start with --id")
-    p_find.add_argument("--export", type=Path, help="write the results to this CSV file (TODO)")
-    p_find.set_defaults(handler=cmd_find)
+    filters = argparse.ArgumentParser(add_help=False)
+    group = filters.add_argument_group("filters")
+    group.add_argument("--account", metavar="ID", help="only this account ID")
+    group.add_argument("--user", metavar="ID", help="only this user ID")
+    group.add_argument("--action", metavar="TYPE", help="only this action type, e.g. DEPOSIT")
+    group.add_argument("--min-amount", metavar="N", help="amount at least N")
+    group.add_argument("--max-amount", metavar="N", help="amount at most N")
+    group.add_argument("--limit", metavar="N", help="return at most N records")
 
-    p_range = commands.add_parser("range", parents=[common], help="list events in a date range")
-    p_range.add_argument("--from", required=True, dest="start", help="start date (inclusive)")
-    p_range.add_argument("--to", required=True, dest="end", help="end date (inclusive)")
-    p_range.add_argument("--export", type=Path, help="write the results to this CSV file (TODO)")
-    p_range.set_defaults(handler=cmd_range)
+    out = argparse.ArgumentParser(add_help=False)
+    out.add_argument("--force", action="store_true", help="overwrite an existing export file")
+    out.add_argument(
+        "--excel-safe",
+        action="store_true",
+        help="prefix text cells starting with = + - @ with ' so spreadsheets do not run them",
+    )
 
-    # ---- TODO week 2 (see docs/remaining_work.md) --------------------------------------
-    p_menu = commands.add_parser("menu", parents=[common], help="interactive terminal menu")
-    p_menu.set_defaults(handler=_not_built_yet)
+    p_import = sub.add_parser(
+        "import", parents=[tz], help="import CSV/JSON audit logs into the database"
+    )
+    p_import.add_argument("--file", action="append", default=[], metavar="PATH",
+                          help="log file to import (repeatable)")
+    p_import.add_argument("--dir", action="append", default=[], metavar="DIR",
+                          help="import every .csv/.json/.jsonl file in DIR (repeatable)")
+    p_import.add_argument("--on-duplicate", choices=["skip", "update"],
+                          default=config.DEFAULT_DUPLICATE_POLICY,
+                          help="keep the stored record (skip) or overwrite it (update); "
+                               "default: %(default)s")
+    p_import.add_argument("--format", choices=["auto", "csv", "json"], default="auto",
+                          help="input format (default: detect from the extension)")
+    p_import.add_argument("--show-rejects", type=int, default=10, metavar="N",
+                          help="list the first N rejected rows (default: %(default)s)")
 
+    p_find = sub.add_parser("find", parents=[tz, filters, out],
+                            help="look up a transaction ID (exact or prefix)")
+    which = p_find.add_mutually_exclusive_group(required=True)
+    which.add_argument("--id", help="exact transaction ID, e.g. TX-98721")
+    which.add_argument("--prefix", help="every transaction ID starting with this text")
+    p_find.add_argument("--export", metavar="PATH", help="also write the results to a CSV file")
+
+    p_range = sub.add_parser("range", parents=[tz, filters, out],
+                             help="list records between two dates (inclusive)")
+    p_range.add_argument("--from", dest="date_from", required=True, metavar="DATE",
+                         help="start date, e.g. 2026-01-01")
+    p_range.add_argument("--to", dest="date_to", required=True, metavar="DATE",
+                         help="end date, e.g. 2026-03-31 (the whole day is included)")
+    p_range.add_argument("--export", metavar="PATH", help="also write the results to a CSV file")
+
+    p_export = sub.add_parser("export", parents=[tz, filters, out],
+                              help="write any search (or the whole database) to CSV")
+    p_export.add_argument("--out", required=True, metavar="PATH", help="CSV file to write")
+    which = p_export.add_mutually_exclusive_group()
+    which.add_argument("--id", help="exact transaction ID")
+    which.add_argument("--prefix", help="transaction ID prefix")
+    p_export.add_argument("--from", dest="date_from", metavar="DATE", help="start date")
+    p_export.add_argument("--to", dest="date_to", metavar="DATE", help="end date")
+
+    sub.add_parser("stats", help="show record counts, date span and recent imports")
+    sub.add_parser("menu", help="open the interactive terminal menu")
+
+    p_web = sub.add_parser("web", help="start the optional dashboard on http://127.0.0.1:5000")
+    p_web.add_argument("--port", type=int, default=config.WEB_PORT,
+                       help="port on 127.0.0.1 (default: %(default)s)")
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: Sequence[str] | None = None, stdout: TextIO | None = None) -> int:
+    out = stdout or sys.stdout
     args = build_parser().parse_args(argv)
-    return args.handler(args)
-
-
-# --------------------------------------------------------------------------- handlers
-
-
-def cmd_import(args: argparse.Namespace) -> int:
-    started = time.perf_counter()
     try:
-        with closing(connect(args.db)) as conn:
-            summary = import_file(conn, args.file, policy=args.on_duplicate)
-    except UnicodeDecodeError:
-        print(
-            f"error: {args.file} is not UTF-8 text. Re-save it as UTF-8 "
-            "(in Excel: 'CSV UTF-8') and import it again.",
-            file=sys.stderr,
-        )
-        return 1
-    except (OSError, ValueError, sqlite3.Error) as exc:
+        if args.command == "web":
+            return _cmd_web(args, out)
+        conn = connect(args.db)
+        try:
+            handler = {
+                "import": _cmd_import,
+                "find": _cmd_search,
+                "range": _cmd_search,
+                "export": _cmd_search,
+                "stats": _cmd_stats,
+                "menu": _cmd_menu,
+            }[args.command]
+            return handler(conn, args, out)
+        finally:
+            conn.close()
+    except AuditSearchError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    print_import_summary(summary, time.perf_counter() - started)
-    return 0
+    except KeyboardInterrupt:
+        print("interrupted", file=sys.stderr)
+        return 130
 
 
-def print_import_summary(summary: ImportSummary, seconds: float) -> None:
-    print(f"Imported {summary.source_file} in {seconds:.2f}s")
-    print(f"  rows read          : {summary.read}")
-    print(f"  inserted           : {summary.inserted}")
-    print(f"  duplicates skipped : {summary.skipped_duplicates}")
-    print(f"  duplicates updated : {summary.updated}")
-    print(f"  rejected           : {summary.rejected}")
-    if summary.rejections:
-        print(f"Rejected rows (first {min(REJECTIONS_SHOWN, summary.rejected)}):")
-        for rejection in summary.rejections[:REJECTIONS_SHOWN]:
-            print(f"  {rejection.location}: {rejection.reason}")
-        if summary.rejected > REJECTIONS_SHOWN:
-            print(f"  ... and {summary.rejected - REJECTIONS_SHOWN} more")
-
-
-def cmd_find(args: argparse.Namespace) -> int:
-    search = find_by_prefix if args.prefix else find_by_id
-    return _run_search(args, lambda conn: search(conn, args.transaction_id))
-
-
-def cmd_range(args: argparse.Namespace) -> int:
-    return _run_search(args, lambda conn: find_by_date_range(conn, args.start, args.end))
-
-
-def _run_search(args: argparse.Namespace, search) -> int:
-    if args.export:
-        print("error: --export is not built yet (CSV export has its own issue)", file=sys.stderr)
-        return 2
-    if not Path(args.db).is_file():
-        # sqlite3 would silently create an empty database and report "No results."
-        print(f"error: database not found: {args.db} (run 'audit-search import' first)",
-              file=sys.stderr)
-        return 1
+def _tz(args: argparse.Namespace):
     try:
-        with closing(connect(args.db)) as conn:
-            results = search(conn)
-    except (ValueError, sqlite3.Error) as exc:
-        print(f"error: {exc}", file=sys.stderr)
-        return 1
-    print_results(results)
-    return 0
+        return parse_timezone(args.assume_tz)
+    except NormalizationError as exc:
+        raise AuditSearchError(str(exc)) from None
 
 
-def print_results(results: list[Transaction]) -> None:
-    """Plain tab-separated output. The aligned table (export/formatter.py) has its own issue."""
-    if not results:
-        print("No results.")
-        return
-    print("event_date\ttransaction_id\taction_type\tamount\taccount_id\tuser_id")
-    for tx in results:
-        fields = (tx.event_date, tx.transaction_id, tx.action_type,
-                  cents_to_str(tx.amount_cents), tx.account_id, tx.user_id)
-        print("\t".join(value or "-" for value in fields))
-    print(f"{len(results)} result{'s' if len(results) != 1 else ''}")
-
-
-def _not_built_yet(args: argparse.Namespace) -> int:
-    print(
-        f"'{args.command}' is not built yet - see docs/remaining_work.md",
-        file=sys.stderr,
+def _cmd_import(conn: sqlite3.Connection, args: argparse.Namespace, out: TextIO) -> int:
+    paths = list(args.file) + list(args.dir)
+    if not paths:
+        raise AuditSearchError("give at least one --file PATH or --dir DIR to import")
+    summaries = import_paths(
+        conn, paths, args.on_duplicate, file_format=args.format, assume_tz=_tz(args)
     )
-    return 2
+    for summary in summaries:
+        print(format_summary(summary, show_rejects=args.show_rejects), file=out)
+    if len(summaries) > 1:
+        total_new = sum(s.inserted for s in summaries)
+        total_dup = sum(s.duplicates for s in summaries)
+        total_rej = sum(s.rejected for s in summaries)
+        print(
+            f"Total: {len(summaries)} files, {total_new} new, {total_dup} duplicates, "
+            f"{total_rej} rejected",
+            file=out,
+        )
+    return 0
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+def criteria_from_args(args: argparse.Namespace) -> SearchCriteria:
+    prefix = getattr(args, "prefix", None)
+    return build_criteria(
+        transaction_id=prefix if prefix is not None else getattr(args, "id", None),
+        prefix=prefix is not None,
+        date_from=getattr(args, "date_from", None),
+        date_to=getattr(args, "date_to", None),
+        account_id=args.account,
+        user_id=args.user,
+        action_type=args.action,
+        min_amount=args.min_amount,
+        max_amount=args.max_amount,
+        limit=args.limit,
+        assume_tz=_tz(args),
+    )
+
+
+def _cmd_search(conn: sqlite3.Connection, args: argparse.Namespace, out: TextIO) -> int:
+    criteria = criteria_from_args(args)
+    started = time.perf_counter()
+    records = search(conn, criteria)
+    elapsed_ms = (time.perf_counter() - started) * 1000
+
+    export_path = args.out if args.command == "export" else args.export
+    if args.command != "export":
+        print(format_table(records), file=out)
+        print(format_result_footer(len(records), elapsed_ms, criteria.limit), file=out)
+    if export_path:
+        count = write_csv(records, export_path, overwrite=args.force, excel_safe=args.excel_safe)
+        print(f"Exported {count} record{'s' if count != 1 else ''} to {export_path}", file=out)
+    return 0
+
+
+def _cmd_stats(conn: sqlite3.Connection, args: argparse.Namespace, out: TextIO) -> int:
+    print(f"Database: {args.db}", file=out)
+    print(format_stats(stats(conn), recent_imports(conn)), file=out)
+    return 0
+
+
+def _cmd_menu(conn: sqlite3.Connection, args: argparse.Namespace, out: TextIO) -> int:
+    from audit_search.menu import Menu
+
+    Menu(conn, output=out).run()
+    return 0
+
+
+def _cmd_web(args: argparse.Namespace, out: TextIO) -> int:  # pragma: no cover - blocks
+    try:
+        from audit_search.web.app import run_server
+    except ImportError:
+        raise AuditSearchError(
+            "the dashboard needs Flask: pip install 'audit-log-search[web]'"
+        ) from None
+    run_server(args.db, port=args.port)
+    return 0

@@ -1,5 +1,9 @@
 [
-  {"transactionId": "TX-3001", "date": "2026-02-01T10:00:00Z", "accountNo": "AC-9", "type": "DEPOSIT", "amount": 99.99, "user": "u9"},
-  {"transactionId": "TX-3002", "date": [2026, 2, 2], "accountNo": "AC-9", "type": {"id": 1, "value": "Withdrawal"}, "amount": 5, "user": "u9"},
-  {"transactionId": 3003, "date": 1770000000, "amount": "0.30"}
+  {"transactionId": "TX-4001", "date": "2026-05-01T09:00:00Z", "accountNo": "ACC-7",
+   "transactionType": {"id": 1, "code": "transactionType.deposit", "value": "Deposit"},
+   "amount": 120.5, "maker": "mifos"},
+  {"transactionId": "TX-4002", "date": [2026, 5, 2], "accountNo": "ACC-7",
+   "transactionType": "Repayment", "amount": "75.25", "maker": "mifos"},
+  {"transactionId": "TX-4003", "date": 1777712400000, "accountNo": 8,
+   "transactionType": "WITHDRAWAL", "amount": 40, "maker": "admin"}
 ]

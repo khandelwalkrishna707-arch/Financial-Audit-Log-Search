@@ -2,24 +2,30 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test:
+    name: Tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
-
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
 
-      - name: Install package and dev tools
+      - name: Install
         run: |
           python -m pip install --upgrade pip
           pip install -e . -r requirements-dev.txt
@@ -27,5 +33,15 @@ jobs:
       - name: Lint
         run: ruff check .
 
-      - name: Tests with coverage (must be >= 85%)
-        run: pytest --cov --cov-report=term-missing
+      - name: Tests with coverage (must be at least 85%)
+        run: pytest --cov --cov-report=term-missing --cov-report=xml --cov-fail-under=85
+
+      - name: Performance targets (10,000 rows)
+        run: python scripts/benchmark.py --check
+
+      - name: Upload coverage report
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml

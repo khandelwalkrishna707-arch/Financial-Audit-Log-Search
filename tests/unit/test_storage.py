@@ -1,95 +1,124 @@
 import sqlite3
-from contextlib import closing
 
 import pytest
 
-from audit_search.models import Transaction
-from audit_search.storage.database import connect, count_events, insert_batch
-from audit_search.storage.duplicates import Outcome
+from audit_search.errors import AuditSearchError, StorageError
+from audit_search.models import ImportSummary, Transaction
+from audit_search.storage.database import (
+    SCHEMA_VERSION,
+    connect,
+    insert_batch,
+    previous_import,
+    recent_imports,
+    record_import,
+)
+from audit_search.storage.duplicates import DuplicatePolicy
 
 
-def tx(tx_id="TX-1", date="2026-01-01T00:00:00Z", action="DEPOSIT", amount=100, source="a"):
-    return Transaction(tx_id, date, "AC-1", action, amount, "u1", source)
+def tx(tx_id="TX-1", date="2026-01-01T00:00:00Z", **kw):
+    return Transaction(transaction_id=tx_id, event_date=date, **kw)
 
 
-def test_schema_has_id_and_date_indexes_and_unique_key(conn):
-    indexes = {row["name"] for row in conn.execute("PRAGMA index_list(audit_events)")}
-    assert "idx_tx_date" in indexes
-    assert "idx_tx_id" in indexes
-    assert any(name.startswith("sqlite_autoindex_audit_events") for name in indexes)
+def rows(conn):
+    return conn.execute(
+        "SELECT transaction_id, event_date, amount, source_file FROM audit_events ORDER BY id"
+    ).fetchall()
 
 
-def test_connect_is_idempotent(tmp_path):
-    db = tmp_path / "audit.db"
-    first = connect(db)
-    insert_batch(first, [tx()], "skip")
-    first.close()
-    with closing(connect(db)) as again:  # opening again must not fail or wipe data
-        assert count_events(again) == 1
+def test_schema_tables_and_indexes(conn):
+    names = {r["name"] for r in conn.execute("SELECT name FROM sqlite_master")}
+    assert {"audit_events", "import_runs", "idx_tx_id", "idx_tx_date",
+            "idx_user", "idx_action"} <= names
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
 
 
-def test_connect_adds_idx_tx_id_to_an_older_database(tmp_path):
-    db = tmp_path / "old.db"
-    with closing(connect(db)) as first:
-        first.execute("DROP INDEX idx_tx_id")  # a database made before issue #4
-    with closing(connect(db)) as again:
-        indexes = {row["name"] for row in again.execute("PRAGMA index_list(audit_events)")}
-        assert "idx_tx_id" in indexes
+def test_connect_creates_a_file_and_reopens_it(tmp_path):
+    path = tmp_path / "audit.db"
+    conn = connect(path)
+    insert_batch(conn, [tx()], DuplicatePolicy.SKIP)
+    conn.close()
+    again = connect(path)
+    assert len(rows(again)) == 1
+    again.close()
 
 
-def test_insert_new_rows(conn):
-    outcomes = insert_batch(conn, [tx("TX-1"), tx("TX-2")], "skip")
-    assert outcomes[Outcome.INSERTED] == 2
-    assert count_events(conn) == 2
+def test_connect_rejects_missing_folder(tmp_path):
+    with pytest.raises(StorageError, match="does not exist"):
+        connect(tmp_path / "nope" / "audit.db")
 
 
-def test_skip_policy_keeps_original(conn):
-    insert_batch(conn, [tx(amount=100, source="first")], "skip")
-    outcomes = insert_batch(conn, [tx(amount=999, source="second")], "skip")
-    assert outcomes[Outcome.SKIPPED] == 1
-    row = conn.execute("SELECT amount_cents, source_file FROM audit_events").fetchone()
-    assert tuple(row) == (100, "first")
+def test_connect_rejects_non_database_files(tmp_path):
+    path = tmp_path / "notes.db"
+    path.write_text("this is not sqlite " * 100)
+    with pytest.raises(StorageError, match="cannot open database"):
+        connect(path)
 
 
-def test_update_policy_overwrites_details(conn):
-    insert_batch(conn, [tx(amount=100, source="first")], "skip")
-    outcomes = insert_batch(conn, [tx(amount=999, source="second")], "update")
-    assert outcomes[Outcome.UPDATED] == 1
-    assert count_events(conn) == 1
-    row = conn.execute("SELECT amount_cents, source_file FROM audit_events").fetchone()
-    assert tuple(row) == (999, "second")
+def test_connect_rejects_newer_schema(tmp_path):
+    path = tmp_path / "future.db"
+    raw = sqlite3.connect(path)
+    raw.execute("PRAGMA user_version = 99")
+    raw.close()
+    with pytest.raises(StorageError, match="newer version"):
+        connect(path)
 
 
-def test_duplicates_inside_one_batch_are_detected(conn):
-    outcomes = insert_batch(conn, [tx(), tx(), tx()], "skip")
-    assert outcomes[Outcome.INSERTED] == 1
-    assert outcomes[Outcome.SKIPPED] == 2
+def test_insert_counts_new_rows_and_duplicates(conn):
+    batch = [tx("TX-1"), tx("TX-2"), tx("TX-1"), tx("TX-1", "2026-01-02T00:00:00Z")]
+    result = insert_batch(conn, batch, DuplicatePolicy.SKIP)
+    assert (result.inserted, result.duplicates, result.updated) == (3, 1, 0)
+    assert len(rows(conn)) == 3
 
 
-def test_same_transaction_different_event_is_not_a_duplicate(conn):
-    rows = [
-        tx(action="DISBURSEMENT"),
-        tx(action="REPAYMENT"),  # same ID and time, different action
-        tx(date="2026-01-02T00:00:00Z"),  # same ID, different time
-    ]
-    assert insert_batch(conn, rows, "skip")[Outcome.INSERTED] == 3
+def test_skip_policy_keeps_the_stored_row(conn):
+    insert_batch(conn, [tx(amount=10.0, source_file="a.csv")], DuplicatePolicy.SKIP)
+    result = insert_batch(conn, [tx(amount=99.0, source_file="b.csv")], DuplicatePolicy.SKIP)
+    assert result.duplicates == 1 and result.updated == 0
+    assert tuple(rows(conn)[0]) == ("TX-1", "2026-01-01T00:00:00Z", 10.0, "a.csv")
 
 
-def test_unknown_policy_is_refused(conn):
-    with pytest.raises(ValueError, match="unknown duplicate policy"):
-        insert_batch(conn, [tx()], "merge")
+def test_update_policy_overwrites_changed_rows_only(conn):
+    insert_batch(conn, [tx(amount=10.0, source_file="a.csv")], DuplicatePolicy.SKIP)
+    same = insert_batch(conn, [tx(amount=10.0, source_file="b.csv")], DuplicatePolicy.UPDATE)
+    assert (same.duplicates, same.updated) == (1, 0)
+    assert rows(conn)[0]["source_file"] == "a.csv"
+    changed = insert_batch(conn, [tx(amount=99.0, source_file="c.csv")], DuplicatePolicy.UPDATE)
+    assert (changed.duplicates, changed.updated) == (1, 1)
+    assert tuple(rows(conn)[0]) == ("TX-1", "2026-01-01T00:00:00Z", 99.0, "c.csv")
 
 
-def test_failed_batch_is_rolled_back(conn):
-    bad = Transaction(None, "2026-01-01T00:00:00Z")  # violates NOT NULL
-    with pytest.raises(sqlite3.IntegrityError):
-        insert_batch(conn, [tx("TX-OK"), bad], "skip")
-    assert count_events(conn) == 0  # TX-OK was rolled back too: all or nothing
+def test_update_policy_handles_null_fields(conn):
+    insert_batch(conn, [tx(amount=None)], DuplicatePolicy.SKIP)
+    assert insert_batch(conn, [tx(amount=None)], DuplicatePolicy.UPDATE).updated == 0
+    assert insert_batch(conn, [tx(amount=5.0)], DuplicatePolicy.UPDATE).updated == 1
 
 
-def test_sql_injection_text_is_stored_as_plain_data(conn):
-    evil = "TX-1'; DROP TABLE audit_events; --"
-    insert_batch(conn, [tx(evil)], "skip")
-    stored = conn.execute("SELECT transaction_id FROM audit_events").fetchone()[0]
-    assert stored == evil
-    assert count_events(conn) == 1  # table still exists
+@pytest.mark.parametrize(
+    ("raw", "policy"),
+    [("skip", DuplicatePolicy.SKIP), (" UPDATE ", DuplicatePolicy.UPDATE),
+     (DuplicatePolicy.UPDATE, DuplicatePolicy.UPDATE)],
+)
+def test_policy_parse(raw, policy):
+    assert DuplicatePolicy.parse(raw) is policy
+
+
+def test_policy_parse_rejects_unknown_values():
+    with pytest.raises(AuditSearchError, match="skip"):
+        DuplicatePolicy.parse("replace")
+
+
+def test_import_runs_are_recorded(conn):
+    assert previous_import(conn, "abc") is None
+    summary = ImportSummary(source_file="a.csv", file_hash="abc", read=3, inserted=2, rejected=1)
+    record_import(conn, summary, "2026-11-01T00:00:00Z")
+    record_import(conn, summary, "2026-11-02T00:00:00Z")
+    assert previous_import(conn, "abc") == "2026-11-02T00:00:00Z"
+    latest = recent_imports(conn, limit=1)
+    assert len(latest) == 1 and latest[0]["rows_read"] == 3
+
+
+def test_rows_violating_constraints_are_never_stored(conn):
+    bad = Transaction(transaction_id=None, event_date="2026-01-01T00:00:00Z")  # type: ignore[arg-type]
+    result = insert_batch(conn, [tx("TX-9"), bad], DuplicatePolicy.SKIP)
+    assert result.inserted == 1
+    assert [r["transaction_id"] for r in rows(conn)] == ["TX-9"]

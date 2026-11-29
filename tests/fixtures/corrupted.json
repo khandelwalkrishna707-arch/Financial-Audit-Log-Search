@@ -1,0 +1,6 @@
+[
+  {"transactionId": "TX-6001", "date": "2026-08-01T00:00:00Z"},
+  {"date": "2026-08-02T00:00:00Z"},
+  42,
+  {"transactionId": "TX-6002", "date": "2026-08-03T00:00:00Z"},
+  {"transactionId": "TX-6003", "date": "2026-08-04

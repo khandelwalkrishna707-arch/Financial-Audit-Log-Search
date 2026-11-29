@@ -1,0 +1,9 @@
+{
+  "totalFilteredRecords": 2,
+  "pageItems": [
+    {"id": 1, "transactionId": "FIN-1", "madeOnDate": [2026, 7, 1, 10, 30, 0],
+     "actionName": "CREATE", "maker": "mifos"},
+    {"id": 2, "transactionId": "FIN-2", "madeOnDate": [2026, 7, 2, 11, 0, 0],
+     "actionName": "APPROVE", "maker": "checker"}
+  ]
+}

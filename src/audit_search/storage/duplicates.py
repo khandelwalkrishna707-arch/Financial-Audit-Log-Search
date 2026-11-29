@@ -1,11 +1,13 @@
-"""The duplicate policy: what happens when an already-stored event is imported again.
+"""Duplicate policy engine.
 
-* skip   -> keep the stored row, count the new one as a duplicate.
-* update -> overwrite the stored row's details (account, amount, user, source file)
-            with the new values, and count it as updated.
+Overlapping exports often contain the same event twice. A record is a duplicate
+when another record has the same ``transaction_id`` and ``event_date`` (the
+``idx_tx_id`` unique index). Every duplicate is counted; the policy decides
+what happens to it:
 
-A "duplicate" means same transaction_id + event_date + action_type (see schema.sql).
-Every statement uses `?` placeholders: values are never pasted into the SQL text.
+* ``skip``   keeps the row already stored (the default, nothing is overwritten);
+* ``update`` overwrites the stored row's account, action, amount and user with
+  the newer values, and records the newer file as its provenance.
 """
 
 from __future__ import annotations
@@ -13,49 +15,55 @@ from __future__ import annotations
 import sqlite3
 from enum import Enum
 
+from audit_search.errors import AuditSearchError
 from audit_search.models import Transaction
 
-
-class Outcome(Enum):
-    INSERTED = "inserted"
-    UPDATED = "updated"
-    SKIPPED = "skipped"
-
-
-_INSERT_SQL = """
-    INSERT INTO audit_events
-        (transaction_id, event_date, account_id, action_type, amount_cents, user_id, source_file)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT (transaction_id, event_date, action_type) DO NOTHING
-"""
-
-_UPDATE_SQL = """
-    UPDATE audit_events
-       SET account_id = ?, amount_cents = ?, user_id = ?, source_file = ?
-     WHERE transaction_id = ? AND event_date = ? AND action_type = ?
-"""
+# Only touch the row when a business field actually differs, so "updated"
+# counts real changes rather than identical re-imports.
+UPDATE_SQL = (
+    "UPDATE audit_events SET account_id = ?, action_type = ?, amount = ?, user_id = ?, "
+    "source_file = ?, file_hash = ?, imported_at = ? "
+    "WHERE transaction_id = ? AND event_date = ? "
+    "AND NOT (account_id IS ? AND action_type IS ? AND amount IS ? AND user_id IS ?)"
+)
 
 
-def store(cursor: sqlite3.Cursor, tx: Transaction, policy: str) -> Outcome:
-    """Insert one transaction, applying the duplicate policy. Returns what happened."""
-    cursor.execute(
-        _INSERT_SQL,
+class DuplicatePolicy(str, Enum):
+    SKIP = "skip"
+    UPDATE = "update"
+
+    @classmethod
+    def parse(cls, value: str | DuplicatePolicy) -> DuplicatePolicy:
+        try:
+            return cls(str(value.value if isinstance(value, cls) else value).strip().lower())
+        except ValueError:
+            raise AuditSearchError(
+                f"unknown duplicate policy {value!r}; choose 'skip' or 'update'"
+            ) from None
+
+
+def resolve_duplicate(
+    conn: sqlite3.Connection, record: Transaction, policy: DuplicatePolicy
+) -> bool:
+    """Apply ``policy`` to a record whose key already exists. Return True if a row changed."""
+    if policy is DuplicatePolicy.SKIP:
+        return False
+    cursor = conn.execute(
+        UPDATE_SQL,
         (
-            tx.transaction_id, tx.event_date, tx.account_id, tx.action_type,
-            tx.amount_cents, tx.user_id, tx.source_file,
+            record.account_id,
+            record.action_type,
+            record.amount,
+            record.user_id,
+            record.source_file,
+            record.file_hash,
+            record.imported_at,
+            record.transaction_id,
+            record.event_date,
+            record.account_id,
+            record.action_type,
+            record.amount,
+            record.user_id,
         ),
     )
-    if cursor.rowcount == 1:
-        return Outcome.INSERTED  # it was new
-
-    # rowcount 0: the ON CONFLICT clause fired, so this event is already stored.
-    if policy == "update":
-        cursor.execute(
-            _UPDATE_SQL,
-            (
-                tx.account_id, tx.amount_cents, tx.user_id, tx.source_file,
-                tx.transaction_id, tx.event_date, tx.action_type,
-            ),
-        )
-        return Outcome.UPDATED
-    return Outcome.SKIPPED
+    return cursor.rowcount > 0
